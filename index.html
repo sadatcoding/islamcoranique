@@ -106,7 +106,12 @@
     .welcome-label { position: relative; z-index: 1; margin: 0 0 13px; color: #b8cdbb; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
     .welcome h1 { position: relative; z-index: 1; margin: 0; font-family: Georgia, serif; font-size: clamp(24px, 3vw, 34px); font-weight: 400; line-height: 1.2; }
     .welcome p { position: relative; z-index: 1; margin: 10px 0 0; color: #d3ded3; font-size: 13px; }
-    .welcome-link { position: relative; z-index: 1; display: inline-block; margin-top: 12px; color: #fffdf6; font-size: 12px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .welcome-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; }
+    .welcome-link { display: inline-block; color: #fffdf6; font-size: 12px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .donate-link { min-height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 4px; background: var(--gold); color: var(--green-dark); font-size: 12px; font-weight: 700; text-decoration: none; transition: filter .18s ease; }
+    .donate-link:hover { filter: brightness(1.08); }
+    .donate-link:focus-visible { outline: 3px solid #fffdf6; outline-offset: 3px; }
+    .donate-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
 
     .surah-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
     .surah-title { display: flex; align-items: center; gap: 15px; }
@@ -307,7 +312,13 @@
         <p class="welcome-label">Un moment de lecture</p>
         <h1>Le Coran, à votre rythme.</h1>
         <p>À lire en arabe, à écouter, et à garder avec vous.</p>
-        <a class="welcome-link" href="#tajwid">Découvrir le parcours tajwid</a>
+        <div class="welcome-actions">
+          <a class="welcome-link" href="#tajwid">Découvrir le parcours tajwid</a>
+          <a class="donate-link" href="https://link.saspay.me/iqkh5g7kpl8" target="_blank" rel="noopener noreferrer" aria-label="Faire un don, ouvrir le paiement SASPAY dans un nouvel onglet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>
+            <span>Faire un don à partir de 500 F</span>
+          </a>
+        </div>
       </div>
       <div class="surah-header">
         <div class="surah-title">
