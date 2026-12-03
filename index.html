@@ -222,6 +222,11 @@
     .arabic-lesson h3 { margin: 0; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
     .arabic-lesson p { color: var(--quiet-ink); font-size: 13px; line-height: 1.7; }
     .arabic-example { margin: 14px 0; padding: 12px; background: var(--green-light); color: var(--verse-ink); font-family: "Amiri", serif; font-size: 28px; line-height: 1.7; text-align: center; }
+    .arabic-pronunciation { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .arabic-speak { min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid var(--green); border-radius: 4px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .arabic-speak:hover { background: var(--green-light); }
+    .arabic-speak svg { width: 15px; height: 15px; }
+    .arabic-pronunciation-status { min-height: 16px; margin: 0 !important; color: var(--muted) !important; font-size: 10px !important; }
     .arabic-quiz h4 { margin: 15px 0 9px; font-size: 12px; }
     .arabic-answers { display: flex; flex-wrap: wrap; gap: 7px; }
     .arabic-answer { min-height: 35px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 11px; cursor: pointer; }
@@ -433,9 +438,9 @@
     </section>
   </main>
 
-  <a class="donate-link" href="https://checkout.saspay.me/XfkfdQsuhS3pW5PmYLUv8hoOSKw6aMzo" target="_blank" rel="noopener noreferrer" aria-label="Faire un don, ouvrir le paiement SASPAY dans un nouvel onglet">
+  <a class="donate-link" href="https://link.saspay.me/iqkh5g7kpl8" target="_blank" rel="noopener noreferrer" aria-label="Faire un don, ouvrir le paiement SASPAY dans un nouvel onglet">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 8.5 16h6l5.5-4a1.8 1.8 0 0 0-2.1-2.8L14 12"/><path d="M4 13.5V19h10.3a3 3 0 0 0 1.8-.6L21 14"/><path d="M9.5 8.5a2 2 0 0 1 3.4-1.4 2 2 0 0 1 3.4 1.4c0 1.3-3.4 3.5-3.4 3.5S9.5 9.8 9.5 8.5Z"/></svg>
-    <span>Faire un don à partir de 500 F</span>
+    <span>Faire un don du montant de votre choix</span>
   </a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="player" aria-label="Lecteur audio">
@@ -465,8 +470,8 @@
     ];
     const arabicModules = {
       grammar: {
-        title: "La phrase nominale",
-        rule: "الجملة الاسمية commence généralement par un nom. Elle comporte souvent un مبتدأ (sujet) et un خبر (information donnée), tous deux au nominatif.",
+        title: "La phrase nominale (al-jumla al-ismiyya)",
+        rule: "Une phrase nominale commence généralement par un nom. Elle comporte souvent un sujet (mubtada') et un prédicat (khabar), tous deux généralement au nominatif.",
         example: "الْكِتَابُ جَدِيدٌ",
         translation: "Le livre est nouveau.",
         question: "Une phrase nominale commence généralement par…",
@@ -581,6 +586,10 @@
         <p>${lesson.rule}</p>
         <div class="arabic-example" lang="ar" dir="rtl">${lesson.example}</div>
         <p lang="fr">${lesson.translation}</p>
+        <div class="arabic-pronunciation">
+          <button class="arabic-speak" type="button" data-arabic-speak><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter la prononciation</button>
+          <p class="arabic-pronunciation-status" id="arabic-pronunciation-status" aria-live="polite">Voix de synthèse arabe, selon les langues disponibles sur votre appareil.</p>
+        </div>
         <div class="arabic-quiz">
           <h4>${lesson.question}</h4>
           <div class="arabic-answers">${lesson.answers.map((answer, index) => `<button class="arabic-answer" type="button" data-arabic-answer="${index}">${answer}</button>`).join("")}</div>
@@ -610,6 +619,10 @@
       tabs[nextIndex].focus();
     });
     document.getElementById("arabic-lesson").addEventListener("click", (event) => {
+      if (event.target.closest("[data-arabic-speak]")) {
+        pronounceArabicExample();
+        return;
+      }
       const answerButton = event.target.closest("[data-arabic-answer]");
       if (!answerButton) return;
       const lesson = arabicModules[activeArabicModule];
@@ -621,6 +634,24 @@
         feedback.textContent = "Pas encore. Relis l’exemple et essaie une autre réponse.";
       }
     });
+
+    function pronounceArabicExample() {
+      const status = document.getElementById("arabic-pronunciation-status");
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        status.textContent = "La synthèse vocale n’est pas disponible dans ce navigateur.";
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(arabicModules[activeArabicModule].example.replace(/\s+·\s+/g, "، "));
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.78;
+      const arabicVoice = speechSynthesis.getVoices().find((voice) => /^ar[-_]/i.test(voice.lang));
+      if (arabicVoice) utterance.voice = arabicVoice;
+      utterance.onstart = () => { status.textContent = "Prononciation en cours…"; };
+      utterance.onend = () => { status.textContent = "Écoute terminée."; };
+      utterance.onerror = () => { status.textContent = "Voix arabe indisponible sur cet appareil."; };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    }
 
     document.getElementById("tajwid-steps").addEventListener("click", (event) => {
       const stepButton = event.target.closest("[data-tajwid-step]");
