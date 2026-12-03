@@ -108,10 +108,10 @@
     .welcome p { position: relative; z-index: 1; margin: 10px 0 0; color: #d3ded3; font-size: 13px; }
     .welcome-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; }
     .welcome-link { display: inline-block; color: #fffdf6; font-size: 12px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .donate-link { min-height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 4px; background: var(--gold); color: var(--green-dark); font-size: 12px; font-weight: 700; text-decoration: none; transition: filter .18s ease; }
-    .donate-link:hover { filter: brightness(1.08); }
-    .donate-link:focus-visible { outline: 3px solid #fffdf6; outline-offset: 3px; }
-    .donate-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .donate-link { position: fixed; z-index: 6; right: 24px; bottom: 106px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: var(--green-dark); box-shadow: 0 5px 18px rgb(34 48 39 / 20%); font-size: 13px; font-weight: 700; text-decoration: none; transition: filter .18s ease, transform .18s ease; }
+    .donate-link:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .donate-link:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .donate-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
 
     .surah-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
     .surah-title { display: flex; align-items: center; gap: 15px; }
@@ -193,6 +193,14 @@
     .tajwid-rule { margin: 11px 0; color: var(--quiet-ink); font-size: 13px; line-height: 1.7; }
     .tajwid-example { margin: 14px 0; padding: 12px; border-radius: 4px; background: var(--green-light); color: var(--verse-ink); font-family: "Amiri", serif; font-size: 27px; line-height: 1.6; text-align: center; }
     .tajwid-practice { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .tajwid-listen { margin: 16px 0; padding: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-hover); }
+    .tajwid-listen h4 { margin: 0 0 10px; font-size: 12px; }
+    .tajwid-listen-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, .7fr) auto; align-items: end; gap: 8px; }
+    .tajwid-listen label { min-width: 0; color: var(--muted); font-size: 10px; }
+    .tajwid-listen select { display: block; width: 100%; height: 36px; margin-top: 5px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 11px; }
+    .tajwid-listen button { min-height: 36px; padding: 0 11px; border: 0; border-radius: 4px; background: var(--green-dark); color: #fffdf6; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tajwid-listen button:disabled { cursor: not-allowed; opacity: .55; }
+    .tajwid-listen-status { min-height: 16px; margin: 8px 0 0; color: var(--green); font-size: 10px; }
     .tajwid-repeat { min-height: 38px; padding: 0 12px; border: 1px solid var(--green); border-radius: 4px; background: var(--surface); color: var(--green); font-size: 12px; font-weight: 700; cursor: pointer; }
     .tajwid-repeat:disabled { cursor: default; opacity: .65; }
     .tajwid-repeat-count { margin-left: 6px; }
@@ -204,6 +212,22 @@
     .tajwid-answer:disabled { cursor: not-allowed; opacity: .55; }
     .tajwid-feedback { min-height: 18px; margin: 10px 0 0; color: var(--green); font-size: 11px; line-height: 1.5; }
     .tajwid-next { min-height: 36px; margin-top: 7px; padding: 0 11px; border: 0; border-radius: 4px; background: var(--green-dark); color: #fffdf6; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .arabic-course { margin: 42px 0; padding-top: 23px; border-top: 1px solid var(--line); }
+    .arabic-course h2 { margin: 0; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
+    .arabic-course-intro { max-width: 610px; margin: 8px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .arabic-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .arabic-tab { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .arabic-tab[aria-selected="true"] { border-color: var(--green); background: var(--sidebar-active); color: var(--green); }
+    .arabic-lesson { padding: 19px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .arabic-lesson h3 { margin: 0; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+    .arabic-lesson p { color: var(--quiet-ink); font-size: 13px; line-height: 1.7; }
+    .arabic-example { margin: 14px 0; padding: 12px; background: var(--green-light); color: var(--verse-ink); font-family: "Amiri", serif; font-size: 28px; line-height: 1.7; text-align: center; }
+    .arabic-quiz h4 { margin: 15px 0 9px; font-size: 12px; }
+    .arabic-answers { display: flex; flex-wrap: wrap; gap: 7px; }
+    .arabic-answer { min-height: 35px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 11px; cursor: pointer; }
+    .arabic-answer:hover { border-color: var(--green); background: var(--surface-hover); }
+    .arabic-answer:disabled { cursor: default; opacity: .7; }
+    .arabic-feedback { min-height: 18px; margin: 10px 0 0; color: var(--green); font-size: 11px; }
 
     .player { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; min-height: 82px; padding: 12px max(5.2%, calc((100vw - 1260px) / 2)); display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.5fr) minmax(100px, 1fr); align-items: center; gap: 24px; border-top: 1px solid var(--line); background: var(--player-surface); box-shadow: 0 -7px 25px rgb(34 48 39 / 4%); backdrop-filter: blur(12px); }
     .now-playing { min-width: 0; }
@@ -260,6 +284,8 @@
       .tajwid-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
       .tajwid-heading h2 { font-size: 21px; }
       .tajwid-lesson { padding: 15px; }
+      .tajwid-listen-controls { grid-template-columns: 1fr 90px; }
+      .tajwid-listen button { grid-column: 1 / -1; }
       .tajwid-steps { gap: 5px; }
       .tajwid-step { padding: 8px; }
       .icon-button { min-width: 38px; width: 38px; height: 38px; padding: 0; }
@@ -275,6 +301,7 @@
       .player-actions { grid-column: 2; grid-row: 1; }
       .player-icon { width: 32px; height: 32px; }
       .toast { bottom: 112px; }
+      .donate-link { right: 14px; bottom: 119px; min-height: 44px; padding: 0 14px; font-size: 12px; }
       .hadiths { margin-top: 30px; padding-top: 19px; }
       .hadiths h2 { font-size: 20px; }
       .hadith-ar { font-size: 22px; }
@@ -314,10 +341,6 @@
         <p>À lire en arabe, à écouter, et à garder avec vous.</p>
         <div class="welcome-actions">
           <a class="welcome-link" href="#tajwid">Découvrir le parcours tajwid</a>
-          <a class="donate-link" href="https://link.saspay.me/iqkh5g7kpl8" target="_blank" rel="noopener noreferrer" aria-label="Faire un don, ouvrir le paiement SASPAY dans un nouvel onglet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>
-            <span>Faire un don à partir de 500 F</span>
-          </a>
         </div>
       </div>
       <div class="surah-header">
@@ -380,6 +403,16 @@
           <article class="tajwid-lesson" id="tajwid-lesson" aria-live="polite"></article>
         </div>
       </section>
+      <section class="arabic-course" id="apprendre-arabe" aria-labelledby="arabic-course-heading">
+        <h2 id="arabic-course-heading">Apprendre l’arabe</h2>
+        <p class="arabic-course-intro">Découvre les bases de la grammaire, de la conjugaison et de l’orthographe arabe. Lis la règle, observe l’exemple, puis vérifie ta compréhension.</p>
+        <div class="arabic-tabs" role="tablist" aria-label="Thèmes du cours d’arabe">
+          <button class="arabic-tab" type="button" role="tab" id="arabic-tab-grammar" aria-controls="arabic-lesson" aria-selected="true" data-arabic-module="grammar">Grammaire</button>
+          <button class="arabic-tab" type="button" role="tab" id="arabic-tab-conjugation" aria-controls="arabic-lesson" aria-selected="false" data-arabic-module="conjugation">Conjugaison</button>
+          <button class="arabic-tab" type="button" role="tab" id="arabic-tab-spelling" aria-controls="arabic-lesson" aria-selected="false" data-arabic-module="spelling">Orthographe</button>
+        </div>
+        <article class="arabic-lesson" id="arabic-lesson" role="tabpanel" aria-live="polite"></article>
+      </section>
       <section class="contact-section" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Nous contacter</h2>
         <div class="contact-grid">
@@ -400,6 +433,10 @@
     </section>
   </main>
 
+  <a class="donate-link" href="https://checkout.saspay.me/XfkfdQsuhS3pW5PmYLUv8hoOSKw6aMzo" target="_blank" rel="noopener noreferrer" aria-label="Faire un don, ouvrir le paiement SASPAY dans un nouvel onglet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 8.5 16h6l5.5-4a1.8 1.8 0 0 0-2.1-2.8L14 12"/><path d="M4 13.5V19h10.3a3 3 0 0 0 1.8-.6L21 14"/><path d="M9.5 8.5a2 2 0 0 1 3.4-1.4 2 2 0 0 1 3.4 1.4c0 1.3-3.4 3.5-3.4 3.5S9.5 9.8 9.5 8.5Z"/></svg>
+    <span>Faire un don à partir de 500 F</span>
+  </a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="player" aria-label="Lecteur audio">
     <div class="now-playing"><strong id="player-title">Al-Fatiha</strong><span>Récitation · Mishary Alafasy</span></div>
@@ -426,6 +463,35 @@
       { title: "La ghunna", rule: "Avec un noon ou un meem portant une shadda (نّ ou مّ), fais résonner le son nasal pendant deux temps.", example: "إِنَّ   ·   ثُمَّ", practice: "Répète les exemples en laissant résonner le son nasal, sans le couper trop tôt.", question: "Combien de temps dure la ghunna avec نّ ou مّ ?", answers: ["Un temps", "Deux temps", "Trois temps"], correct: 1 },
       { title: "La qalqala", rule: "Les lettres ق ط ب ج د (rassemblées dans قطب جد) ont un léger rebond lorsqu’elles portent un soukoun. Le rebond reste net, sans ajouter une voyelle.", example: "يَجْعَلْ   ·   الْفَلَقْ", practice: "Répète les exemples en marquant doucement le جْ et le قْ, sans ajouter de son après eux.", question: "Quelles lettres sont concernées par la qalqala ?", answers: ["قطب جد", "يرملون", "ء هـ ع ح غ خ"], correct: 0 }
     ];
+    const arabicModules = {
+      grammar: {
+        title: "La phrase nominale",
+        rule: "الجملة الاسمية commence généralement par un nom. Elle comporte souvent un مبتدأ (sujet) et un خبر (information donnée), tous deux au nominatif.",
+        example: "الْكِتَابُ جَدِيدٌ",
+        translation: "Le livre est nouveau.",
+        question: "Une phrase nominale commence généralement par…",
+        answers: ["un nom", "un verbe", "une préposition"],
+        correct: 0
+      },
+      conjugation: {
+        title: "Le présent du verbe كَتَبَ",
+        rule: "Au présent, le préfixe indique souvent la personne. Avec كَتَبَ (écrire), يَكْتُبُ signifie « il écrit » et أَكْتُبُ signifie « j’écris ».",
+        example: "كَتَبَ   ·   يَكْتُبُ   ·   أَكْتُبُ",
+        translation: "Il a écrit · il écrit · j’écris",
+        question: "Que signifie يَكْتُبُ ?",
+        answers: ["Il écrit", "J’écris", "Il a écrit"],
+        correct: 0
+      },
+      spelling: {
+        title: "La tāʾ marbūṭa : ة",
+        rule: "La tāʾ marbūṭa (ة) apparaît souvent à la fin de noms féminins. En liaison, elle se prononce généralement « t »; en pause, elle se prononce souvent « h ». Ne la confonds pas avec la hāʾ (ه).",
+        example: "مَدْرَسَةٌ   ·   وَجْهٌ",
+        translation: "Une école (ة) · un visage (ه)",
+        question: "Quel mot se termine par une tāʾ marbūṭa (ة) ?",
+        answers: ["مَدْرَسَةٌ", "وَجْهٌ", "كِتَابٌ"],
+        correct: 0
+      }
+    };
     const TAJWID_PROGRESS_KEY = "quran-tajwid-progress";
     let surahs = [];
     let selectedSurah = 1;
@@ -437,6 +503,8 @@
     let prayerTimer = null;
     let prayerActivated = false;
     let lastPrayerChime = "";
+    let tajwidRepeatRemaining = 0;
+    let activeArabicModule = "grammar";
     const adhanAudio = new Audio("https://www.islamcan.com/audio/adhan/azan1.mp3");
     adhanAudio.preload = "none";
 
@@ -461,6 +529,8 @@
       const lessonElement = document.getElementById("tajwid-lesson");
       const lesson = tajwidLessons[activeTajwidStep];
       const completedCount = tajwidProgress.completed.filter(Boolean).length;
+      const practiceSurahNumber = surahByNumber(selectedSurah) ? selectedSurah : (surahs[0]?.number || 1);
+      const practiceSurah = surahByNumber(practiceSurahNumber);
       document.getElementById("tajwid-progress").textContent = `${completedCount} / ${tajwidLessons.length} étapes validées`;
       stepList.innerHTML = tajwidLessons.map((item, index) => {
         const locked = index > 0 && !tajwidProgress.completed[index - 1];
@@ -478,6 +548,15 @@
         <p class="tajwid-rule">${lesson.rule}</p>
         <div class="tajwid-example" lang="ar" dir="rtl">${lesson.example}</div>
         <p class="tajwid-practice">${lesson.practice}</p>
+        <div class="tajwid-listen">
+          <h4>Écouter un verset trois fois</h4>
+          <div class="tajwid-listen-controls">
+            <label for="tajwid-audio-surah">Sourate<select id="tajwid-audio-surah">${surahs.map((surah) => `<option value="${surah.number}" ${surah.number === practiceSurahNumber ? "selected" : ""}>${surah.number}. ${escapeHtml(surah.englishName)}</option>`).join("")}</select></label>
+            <label for="tajwid-audio-ayah">Verset<select id="tajwid-audio-ayah">${Array.from({ length: practiceSurah?.numberOfAyahs || 0 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join("")}</select></label>
+            <button type="button" data-tajwid-listen ${surahs.length ? "" : "disabled"}>Écouter ×3</button>
+          </div>
+          <p class="tajwid-listen-status" id="tajwid-audio-status" aria-live="polite"></p>
+        </div>
         <button class="tajwid-repeat" type="button" data-tajwid-repeat ${repetitions >= 3 ? "disabled" : ""}>J’ai répété <span class="tajwid-repeat-count">${repetitions} / 3</span></button>
         <div class="tajwid-quiz">
           <h4>${lesson.question}</h4>
@@ -488,6 +567,61 @@
         </div>`;
     }
 
+    function renderArabicLesson() {
+      const lesson = arabicModules[activeArabicModule];
+      document.querySelectorAll("[data-arabic-module]").forEach((tab) => {
+        const selected = tab.dataset.arabicModule === activeArabicModule;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      const lessonPanel = document.getElementById("arabic-lesson");
+      lessonPanel.setAttribute("aria-labelledby", `arabic-tab-${activeArabicModule}`);
+      lessonPanel.innerHTML = `
+        <h3>${lesson.title}</h3>
+        <p>${lesson.rule}</p>
+        <div class="arabic-example" lang="ar" dir="rtl">${lesson.example}</div>
+        <p lang="fr">${lesson.translation}</p>
+        <div class="arabic-quiz">
+          <h4>${lesson.question}</h4>
+          <div class="arabic-answers">${lesson.answers.map((answer, index) => `<button class="arabic-answer" type="button" data-arabic-answer="${index}">${answer}</button>`).join("")}</div>
+          <p class="arabic-feedback" id="arabic-feedback" aria-live="polite"></p>
+        </div>`;
+    }
+
+    document.querySelector(".arabic-tabs").addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-arabic-module]");
+      if (!tab) return;
+      activeArabicModule = tab.dataset.arabicModule;
+      renderArabicLesson();
+    });
+    document.querySelector(".arabic-tabs").addEventListener("keydown", (event) => {
+      const tabs = [...document.querySelectorAll("[data-arabic-module]")];
+      const currentIndex = tabs.indexOf(event.target);
+      if (currentIndex < 0) return;
+      let nextIndex = currentIndex;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activeArabicModule = tabs[nextIndex].dataset.arabicModule;
+      renderArabicLesson();
+      tabs[nextIndex].focus();
+    });
+    document.getElementById("arabic-lesson").addEventListener("click", (event) => {
+      const answerButton = event.target.closest("[data-arabic-answer]");
+      if (!answerButton) return;
+      const lesson = arabicModules[activeArabicModule];
+      const feedback = document.getElementById("arabic-feedback");
+      if (Number(answerButton.dataset.arabicAnswer) === lesson.correct) {
+        feedback.textContent = "Bonne réponse. Tu as compris cette règle.";
+        document.querySelectorAll("[data-arabic-answer]").forEach((button) => { button.disabled = true; });
+      } else {
+        feedback.textContent = "Pas encore. Relis l’exemple et essaie une autre réponse.";
+      }
+    });
+
     document.getElementById("tajwid-steps").addEventListener("click", (event) => {
       const stepButton = event.target.closest("[data-tajwid-step]");
       if (!stepButton || stepButton.disabled) return;
@@ -495,6 +629,10 @@
       renderTajwid();
     });
     document.getElementById("tajwid-lesson").addEventListener("click", (event) => {
+      if (event.target.closest("[data-tajwid-listen]")) {
+        playTajwidAyah();
+        return;
+      }
       if (event.target.closest("[data-tajwid-repeat]")) {
         tajwidProgress.repetitions[activeTajwidStep] = Math.min(3, tajwidProgress.repetitions[activeTajwidStep] + 1);
         saveTajwidProgress();
@@ -516,6 +654,37 @@
         document.getElementById("tajwid-feedback").textContent = "Pas tout à fait. Relis la règle et réessaie.";
       }
     });
+    document.getElementById("tajwid-lesson").addEventListener("change", (event) => {
+      if (event.target.id !== "tajwid-audio-surah") return;
+      const surah = surahByNumber(Number(event.target.value));
+      const ayahSelect = document.getElementById("tajwid-audio-ayah");
+      ayahSelect.innerHTML = Array.from({ length: surah?.numberOfAyahs || 0 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join("");
+      document.getElementById("tajwid-audio-status").textContent = "";
+    });
+
+    function playTajwidAyah() {
+      const surahNumber = Number(document.getElementById("tajwid-audio-surah").value);
+      const ayahNumber = Number(document.getElementById("tajwid-audio-ayah").value);
+      const surah = surahByNumber(surahNumber);
+      const status = document.getElementById("tajwid-audio-status");
+      if (!surah || !ayahNumber) {
+        status.textContent = "Connectez-vous pour charger les sourates.";
+        return;
+      }
+      const globalAyahNumber = surahs
+        .filter((item) => item.number < surahNumber)
+        .reduce((count, item) => count + item.numberOfAyahs, ayahNumber);
+      tajwidRepeatRemaining = 3;
+      audio.dataset.playlist = "false";
+      document.getElementById("player-title").textContent = `${surah.englishName} · verset ${ayahNumber}`;
+      audio.src = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyahNumber}.mp3`;
+      audio.currentTime = 0;
+      status.textContent = "Écoute 1 sur 3…";
+      audio.play().catch(() => {
+        tajwidRepeatRemaining = 0;
+        status.textContent = "Lecture impossible. Vérifiez votre connexion puis réessayez.";
+      });
+    }
 
     function openDatabase() {
       return new Promise((resolve, reject) => {
@@ -597,6 +766,7 @@
     async function loadSurah(number, autoplay = false) {
       const surah = surahByNumber(number);
       if (!surah) return;
+      tajwidRepeatRemaining = 0;
       selectedSurah = number;
       audio.dataset.playlist = "true";
       renderSurahList(document.getElementById("search").value);
@@ -656,6 +826,7 @@
     async function setAudioSource(number) {
       const cachedBlob = await audioFromCache(number);
       if (selectedSurah !== number) return;
+      tajwidRepeatRemaining = 0;
       if (currentAudioUrl.startsWith("blob:")) URL.revokeObjectURL(currentAudioUrl);
       currentAudioUrl = cachedBlob ? URL.createObjectURL(cachedBlob) : `${AUDIO_BASE}/${number}.mp3`;
       audio.src = currentAudioUrl;
@@ -678,12 +849,18 @@
       downloadLabel.textContent = "Préparation…";
       try {
         let blob = await audioFromCache(number);
+        let offlineAvailable = Boolean(blob);
         if (!blob) {
           if (!navigator.onLine) throw new Error("Connectez-vous pour télécharger cette sourate.");
           const response = await fetch(`${AUDIO_BASE}/${number}.mp3`);
           if (!response.ok) throw new Error("Le téléchargement a échoué. Réessayez dans un instant.");
           blob = await response.blob();
-          await saveAudio(number, blob);
+          try {
+            await saveAudio(number, blob);
+            offlineAvailable = true;
+          } catch {
+            offlineAvailable = false;
+          }
         }
         const link = document.createElement("a");
         const url = URL.createObjectURL(blob);
@@ -694,7 +871,9 @@
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         await setAudioSource(number);
-        showToast("Sourate téléchargée et disponible hors connexion.");
+        showToast(offlineAvailable
+          ? "Sourate téléchargée et disponible hors connexion."
+          : "Fichier téléchargé. Le stockage hors connexion est indisponible.");
       } catch (error) {
         showToast(error.message || "Téléchargement impossible.");
       } finally {
@@ -712,6 +891,20 @@
     document.getElementById("previous-button").addEventListener("click", () => loadSurah(Math.max(1, selectedSurah - 1)));
     document.getElementById("next-button").addEventListener("click", () => loadSurah(Math.min(surahs.length, selectedSurah + 1)));
     audio.addEventListener("ended", () => {
+      if (tajwidRepeatRemaining > 1) {
+        tajwidRepeatRemaining -= 1;
+        document.getElementById("tajwid-audio-status").textContent = `Écoute ${4 - tajwidRepeatRemaining} sur 3…`;
+        audio.currentTime = 0;
+        audio.play().catch(() => {
+          tajwidRepeatRemaining = 0;
+          document.getElementById("tajwid-audio-status").textContent = "La répétition a été interrompue.";
+        });
+        return;
+      }
+      if (tajwidRepeatRemaining === 1) {
+        tajwidRepeatRemaining = 0;
+        document.getElementById("tajwid-audio-status").textContent = "Écoute terminée : 3 passages.";
+      }
       if (audio.dataset.playlist !== "true") return;
       if (selectedSurah < surahs.length) loadSurah(selectedSurah + 1, true);
       else showToast("Vous avez terminé l’écoute des sourates dans l’ordre.");
@@ -721,6 +914,7 @@
       const playButton = event.target.closest("[data-play-ayah]");
       const copyButton = event.target.closest("[data-copy-ayah]");
       if (playButton) {
+        tajwidRepeatRemaining = 0;
         const ayahIndex = Number(playButton.dataset.playAyah);
         const cached = await readSurahCache(selectedSurah);
         const ayah = cached?.arabic?.[ayahIndex];
@@ -903,6 +1097,7 @@
       if (surahs.length) {
         document.getElementById("surah-count").textContent = `${surahs.length} sourates`;
         renderSurahList();
+        renderTajwid();
         await loadSurah(1);
       }
       if (!navigator.onLine) {
@@ -921,6 +1116,7 @@
         catch { showToast("La liste des sourates ne pourra pas être conservée hors connexion."); }
         document.getElementById("surah-count").textContent = `${surahs.length} sourates`;
         renderSurahList();
+        renderTajwid();
         await loadSurah(1);
       } catch {
         if (surahs.length) return;
@@ -935,6 +1131,7 @@
     }
 
     renderTajwid();
+    renderArabicLesson();
     init();
   </script>
 </body>
