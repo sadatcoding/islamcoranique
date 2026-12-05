@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Islam Coranique",
+  "short_name": "Islam Coranique",
+  "description": "Lisez et écoutez le Coran en arabe avec sa traduction française.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./img/icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

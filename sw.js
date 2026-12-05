@@ -1,17 +1,23 @@
-const CACHE_NAME = "islam-coranique-shell-v2";
-const APP_SHELL = "./index.html";
+const CACHE_PREFIX = "islam-coranique-shell-";
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const APP_SHELL = new URL("index.html", self.registration.scope).href;
+const SHELL_ASSETS = [
+  APP_SHELL,
+  new URL("manifest.json", self.registration.scope).href,
+  new URL("img/icon.png", self.registration.scope).href
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.add(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
   );
-  self.skipWaiting();
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key.startsWith("islam-coranique-shell-") && key !== CACHE_NAME)
+      keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
         .map((key) => caches.delete(key))
     ))
   );
@@ -19,11 +25,35 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET" || event.request.mode !== "navigate") return;
-  event.respondWith(
-    fetch(event.request).catch(async () => {
-      const cachedPage = await caches.match(APP_SHELL);
-      return cachedPage || Response.error();
-    })
-  );
+  const request = event.request;
+  const requestUrl = new URL(request.url);
+  if (
+    request.method !== "GET" ||
+    requestUrl.origin !== self.location.origin ||
+    !requestUrl.href.startsWith(self.registration.scope) ||
+    request.headers.has("range")
+  ) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        return await fetch(request);
+      } catch {
+        return await caches.match(request) || await caches.match(APP_SHELL) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cachedResponse = await caches.match(request);
+    if (cachedResponse) return cachedResponse;
+
+    const response = await fetch(request);
+    if (response.ok && response.type === "basic") {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
+    }
+    return response;
+  })());
 });
