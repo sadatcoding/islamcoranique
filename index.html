@@ -73,8 +73,9 @@
 
     .topbar { height: 72px; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--topbar-surface); }
     .brand { display: flex; align-items: center; gap: 12px; color: var(--green-dark); text-decoration: none; }
-    .brand-mark { width: 42px; height: 42px; display: block; flex: 0 0 auto; overflow: hidden; border: 1px solid #b8cdbb; border-radius: 50%; background: var(--surface); }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-mark { position: relative; width: 42px; height: 42px; display: block; flex: 0 0 auto; overflow: visible; border: 1px solid #b8cdbb; border-radius: 50%; background: var(--surface); }
+    .brand-mark::after { content: ""; position: absolute; inset: -5px; border: 2px solid transparent; border-top-color: var(--gold); border-right-color: var(--green); border-radius: 50%; animation: spin 1.5s linear infinite; pointer-events: none; }
+    .brand-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
     .brand-name { font-family: Georgia, serif; font-size: 19px; letter-spacing: 0; }
     .topbar-right { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 13px; }
     .theme-control { display: flex; align-items: center; gap: 8px; }
@@ -83,7 +84,8 @@
     .offline-indicator { display: flex; align-items: center; gap: 8px; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #72a17b; box-shadow: 0 0 0 3px #e6efe6; }
 
-    .layout { max-width: 1400px; min-height: calc(100vh - 72px); margin: 0 auto; padding: 36px 5.2% 126px; display: grid; grid-template-columns: 276px minmax(0, 1fr); gap: 42px; }
+    .layout { max-width: 1400px; min-height: calc(100vh - 72px); margin: 0 auto; padding: 36px 5.2% 190px; display: grid; grid-template-columns: 276px minmax(0, 1fr); gap: 42px; }
+    body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout { grid-template-columns: minmax(0, min(850px, 100%)); justify-content: center; }
     .sidebar { align-self: start; position: sticky; top: 24px; }
     .side-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 15px; }
     .side-heading h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--muted); }
@@ -110,10 +112,7 @@
     .welcome p { position: relative; z-index: 1; margin: 10px 0 0; color: #d3ded3; font-size: 13px; }
     .welcome-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; }
     .welcome-link { display: inline-block; color: #fffdf6; font-size: 12px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .donate-link { position: fixed; z-index: 6; right: 24px; bottom: 106px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: var(--green-dark); box-shadow: 0 5px 18px rgb(34 48 39 / 20%); font-size: 13px; font-weight: 700; text-decoration: none; transition: filter .18s ease, transform .18s ease; }
-    .donate-link:hover { filter: brightness(1.08); transform: translateY(-2px); }
-    .donate-link:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-    .donate-link svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    [hidden] { display: none !important; }
 
     .surah-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
     .surah-title { display: flex; align-items: center; gap: 15px; }
@@ -145,6 +144,35 @@
     .toast { position: fixed; z-index: 10; bottom: 112px; left: 50%; max-width: min(460px, calc(100vw - 32px)); padding: 11px 16px; transform: translate(-50%, 12px); border-radius: 4px; background: #243a2f; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .toast.visible { transform: translate(-50%, 0); opacity: 1; }
 
+    .bottom-nav { position: fixed; z-index: 7; right: 0; bottom: 82px; left: 0; min-height: 68px; padding: 6px max(16px, calc((100vw - 760px) / 2)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; gap: 5px; border-top: 1px solid var(--line); background: var(--player-surface); backdrop-filter: blur(12px); }
+    .bottom-nav { bottom: 0; height: 72px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); border-top: 0; background: var(--green-dark); }
+    .bottom-nav a, .bottom-nav button { min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 7px; background: transparent; color: #e6eee6; text-decoration: none; cursor: pointer; }
+    .bottom-nav a:hover, .bottom-nav button:hover { background: rgb(255 255 255 / 10%); color: #fff; }
+    .bottom-nav [aria-current="page"] { background: var(--gold); color: var(--green-dark); }
+    .bottom-nav svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .bottom-nav span { max-width: 100%; overflow: hidden; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .donation-view { max-width: 700px; margin: 30px auto; text-align: center; }
+    .donation-view h1 { margin: 0; font-family: Georgia, serif; font-size: 30px; font-weight: 400; }
+    .donation-view p { max-width: 520px; margin: 12px auto 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .donation-action { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 0; border-radius: 5px; background: var(--gold); color: var(--green-dark); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .donation-action svg { width: 19px; height: 19px; }
+    .drawer-backdrop { position: fixed; z-index: 11; inset: 0; background: rgb(16 28 21 / 48%); }
+    .drawer-backdrop[hidden], .settings-drawer[hidden] { display: none; }
+    .settings-drawer { position: fixed; z-index: 12; top: 0; right: 0; bottom: 0; width: min(360px, calc(100vw - 42px)); padding: 22px; overflow-y: auto; background: var(--surface); color: var(--ink); box-shadow: -12px 0 36px rgb(22 38 29 / 18%); animation: drawer-in .2s ease both; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
+    .drawer-close { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); cursor: pointer; }
+    .drawer-close svg { width: 19px; height: 19px; }
+    .drawer-group { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .drawer-label { margin: 0 0 10px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .drawer-link { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; font-size: 13px; }
+    .drawer-link:hover { background: var(--surface-hover); }
+    .drawer-link svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--green); }
+    .drawer-theme { display: grid; gap: 8px; padding: 5px 10px 0; color: var(--muted); font-size: 12px; }
+    .drawer-theme .theme-select { width: 100%; max-width: none; height: 42px; }
+    body.drawer-open { overflow: hidden; }
+    @keyframes drawer-in { from { opacity: .7; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
     .hadiths { margin-top: 42px; padding-top: 23px; border-top: 1px solid var(--line); }
     .hadiths h2 { margin: 0 0 18px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
     .hadith-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -162,6 +190,19 @@
     .contact-copy { min-width: 0; }
     .contact-copy span { display: block; color: var(--muted); font-size: 10px; }
     .contact-copy strong { display: block; margin-top: 3px; overflow-wrap: anywhere; font-size: 12px; }
+    .dua-section { max-width: 760px; margin: 0 auto; }
+    .dua-section h1 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
+    .dua-intro { margin: 8px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .dua-list { display: grid; gap: 12px; }
+    .dua-card { padding: 18px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .dua-ar { margin: 0 0 12px; color: var(--verse-ink); font-family: "Amiri", serif; font-size: 27px; line-height: 1.9; text-align: right; }
+    .dua-translation { margin: 0; color: var(--verse-muted); font-size: 13px; line-height: 1.7; }
+    .dua-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .dua-reference { color: var(--muted); font-size: 11px; }
+    .dua-listen { min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--green); border-radius: 4px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .dua-listen:hover { background: var(--green-light); }
+    .dua-listen svg { width: 15px; height: 15px; }
+    .dua-status { min-height: 16px; margin: 8px 0 0; color: var(--green); font-size: 10px; }
 
     .prayer-card { margin: 22px 0 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
     .prayer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -236,7 +277,7 @@
     .arabic-answer:disabled { cursor: default; opacity: .7; }
     .arabic-feedback { min-height: 18px; margin: 10px 0 0; color: var(--green); font-size: 11px; }
 
-    .player { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; min-height: 82px; padding: 12px max(5.2%, calc((100vw - 1260px) / 2)); display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.5fr) minmax(100px, 1fr); align-items: center; gap: 24px; border-top: 1px solid var(--line); background: var(--player-surface); box-shadow: 0 -7px 25px rgb(34 48 39 / 4%); backdrop-filter: blur(12px); }
+    .player { position: fixed; z-index: 5; right: 0; bottom: 72px; left: 0; min-height: 82px; padding: 12px max(5.2%, calc((100vw - 1260px) / 2)); display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.5fr) minmax(100px, 1fr); align-items: center; gap: 24px; border-top: 1px solid var(--line); background: var(--player-surface); box-shadow: 0 -7px 25px rgb(34 48 39 / 4%); backdrop-filter: blur(12px); }
     .now-playing { min-width: 0; }
     .now-playing strong { display: block; overflow: hidden; color: var(--ink); font-family: Georgia, serif; font-size: 15px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
     .now-playing span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
@@ -251,13 +292,15 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     @media (max-width: 820px) {
       .topbar { height: 62px; padding: 0 20px; }
-      .layout { min-height: calc(100vh - 62px); padding: 24px 20px 125px; grid-template-columns: 1fr; gap: 25px; }
+      .layout { min-height: calc(100vh - 62px); padding: 24px 20px 220px; grid-template-columns: 1fr; gap: 25px; }
       .sidebar { position: static; }
       .side-heading { margin-bottom: 10px; }
       .surah-list { display: flex; flex-direction: column; gap: 7px; max-height: 260px; overflow-x: hidden; overflow-y: auto; padding-bottom: 0; }
       .surah-item { width: 100%; min-width: 0; grid-template-columns: 27px minmax(0, 1fr) auto; background: var(--surface); border: 1px solid var(--line); }
       .surah-item.active { border-color: var(--green); }
       .search-wrap { max-width: 440px; }
+      body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout { grid-template-columns: minmax(0, 1fr); justify-content: center; }
+      body[data-page="learn"] .sidebar, body[data-page="prayer"] .sidebar, body[data-page="donate"] .sidebar, body[data-page="contact"] .sidebar, body[data-page="duas"] .sidebar { display: none; }
       .welcome { min-height: 155px; padding: 23px; }
       .welcome::after { right: 0; font-size: 205px; }
       .content { max-width: none; }
@@ -275,9 +318,9 @@
     @media (max-width: 560px) {
       .topbar { height: auto; min-height: 62px; padding: 9px 16px; flex-wrap: wrap; gap: 8px; }
       .brand-name { font-size: 17px; }
-      .topbar-right { width: 100%; justify-content: space-between; gap: 9px; font-size: 11px; }
+      .topbar-right { justify-content: flex-end; gap: 9px; font-size: 11px; }
       .offline-indicator { gap: 6px; }
-      .layout { padding: 19px 16px 132px; gap: 19px; }
+      .layout { padding: 19px 16px 220px; gap: 19px; }
       .side-heading span { display: none; }
       .welcome { min-height: 143px; padding: 21px 19px; margin-bottom: 19px; }
       .welcome h1 { max-width: 280px; font-size: 25px; }
@@ -301,37 +344,34 @@
       .verse { padding: 17px 2px 20px; }
       .verse-ar { font-size: 27px; }
       .verse-fr { font-size: 13px; }
-      .player { min-height: 102px; padding: 9px 14px calc(9px + env(safe-area-inset-bottom)); grid-template-columns: 1fr auto; gap: 2px 10px; }
+      .player { bottom: calc(64px + env(safe-area-inset-bottom)); min-height: 102px; padding: 9px 14px; grid-template-columns: 1fr auto; gap: 2px 10px; }
       .now-playing strong { font-size: 14px; }
       .now-playing span { font-size: 10px; }
       .audio { grid-column: 1 / -1; grid-row: 2; height: 35px; }
       .player-actions { grid-column: 2; grid-row: 1; }
       .player-icon { width: 32px; height: 32px; }
       .toast { bottom: 112px; }
-      .donate-link { right: 14px; bottom: 119px; min-height: 44px; padding: 0 14px; font-size: 12px; }
+      .bottom-nav { height: calc(64px + env(safe-area-inset-bottom)); min-height: 64px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); }
+      .bottom-nav a, .bottom-nav button { min-height: 52px; }
+      .bottom-nav span { font-size: 9px; }
       .hadiths { margin-top: 30px; padding-top: 19px; }
       .hadiths h2 { font-size: 20px; }
       .hadith-ar { font-size: 22px; }
     }
   </style>
 </head>
-<body>
+<body data-page="reading">
   <header class="topbar">
     <a class="brand" href="#" aria-label="Islam Coranique, accueil">
       <span class="brand-mark" aria-hidden="true"><img src="./img/icon.png" alt=""></span>
       <span class="brand-name">Islam Coranique</span>
     </a>
     <div class="topbar-right">
-      <label class="theme-control" for="theme-select"><span>Thème</span>
-        <select class="theme-select" id="theme-select" aria-label="Choisir un thème">
-          <option value="green">Olivier</option><option value="night">Nuit</option><option value="ocean">Océan</option><option value="rose">Rose</option>
-        </select>
-      </label>
       <span class="offline-indicator"><span class="status-dot" id="network-dot"></span><span id="network-label">En ligne</span></span>
     </div>
   </header>
 
-  <main class="layout">
+  <main class="layout" id="lecture">
     <aside class="sidebar" aria-label="Liste des sourates">
       <div class="side-heading"><h2>Le Coran</h2><span id="surah-count">114 sourates</span></div>
       <label class="search-wrap">
@@ -361,7 +401,7 @@
           </button>
         </div>
       </div>
-      <section class="prayer-card" aria-labelledby="prayer-heading">
+      <section class="prayer-card" id="prayer-section" aria-labelledby="prayer-heading">
         <div class="prayer-head">
           <div><h2 class="prayer-title" id="prayer-heading">Heures de prière</h2><p class="prayer-location" id="prayer-location">Détection de votre position…</p></div>
           <button class="prayer-toggle" id="prayer-toggle" type="button">Activer l’Adhan</button>
@@ -420,7 +460,7 @@
         </div>
         <article class="arabic-lesson" id="arabic-lesson" role="tabpanel" aria-live="polite"></article>
       </section>
-      <section class="contact-section" aria-labelledby="contact-heading">
+      <section class="contact-section" id="contact-section" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Nous contacter</h2>
         <div class="contact-grid">
           <a class="contact-link" href="https://wa.me/22897056009" target="_blank" rel="noopener noreferrer">
@@ -437,13 +477,84 @@
           </a>
         </div>
       </section>
+      <section class="donation-view" id="donation-view" aria-labelledby="donation-heading" hidden>
+        <h1 id="donation-heading">Soutenir la lecture du Coran</h1>
+        <p>Votre don contribue au maintien de cette application et à l’accès gratuit aux outils de lecture et d’apprentissage.</p>
+        <a class="donation-action" href="https://link.saspay.me/iqkh5g7kpl8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="M8 12h8m-4-4v8"/></svg>Faire un don</a>
+      </section>
+      <section class="dua-section" id="dua-section" aria-labelledby="dua-heading" hidden>
+        <h1 id="dua-heading">Du’as du Coran</h1>
+        <p class="dua-intro">Lis les invocations et écoute leur récitation en arabe. Les audios sont lus par Mishary Alafasy.</p>
+        <div class="dua-list" id="dua-list">
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+            <p class="dua-translation" lang="fr">Seigneur, accorde-nous une belle part ici-bas, une belle part dans l’au-delà, et protège-nous du châtiment du Feu.</p>
+            <div class="dua-footer"><cite class="dua-reference">Al-Baqara, 2:201</cite><button class="dua-listen" type="button" data-dua-surah="2" data-dua-ayah="201"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ</p>
+            <p class="dua-translation" lang="fr">Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés et accorde-nous une miséricorde venant de Toi. Tu es le Grand Donateur.</p>
+            <div class="dua-footer"><cite class="dua-reference">Al-Imran, 3:8</cite><button class="dua-listen" type="button" data-dua-surah="3" data-dua-ayah="8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
+            <p class="dua-translation" lang="fr">Seigneur, augmente mon savoir.</p>
+            <div class="dua-footer"><cite class="dua-reference">Ta-Ha, 20:114</cite><button class="dua-listen" type="button" data-dua-surah="20" data-dua-ayah="114"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</p>
+            <p class="dua-translation" lang="fr">Seigneur, fais que j’accomplisse la prière, ainsi que ma descendance. Notre Seigneur, exauce mon invocation.</p>
+            <div class="dua-footer"><cite class="dua-reference">Ibrahim, 14:40</cite><button class="dua-listen" type="button" data-dua-surah="14" data-dua-ayah="40"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ</p>
+            <p class="dua-translation" lang="fr">Notre Seigneur, pardonne-moi, ainsi qu’à mes parents et aux croyants, le jour où les comptes seront établis.</p>
+            <div class="dua-footer"><cite class="dua-reference">Ibrahim, 14:41</cite><button class="dua-listen" type="button" data-dua-surah="14" data-dua-ayah="41"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+          <article class="dua-card">
+            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</p>
+            <p class="dua-translation" lang="fr">Notre Seigneur, nous nous sommes fait du tort. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons parmi les perdants.</p>
+            <div class="dua-footer"><cite class="dua-reference">Al-A’raf, 7:23</cite><button class="dua-listen" type="button" data-dua-surah="7" data-dua-ayah="23"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+            <p class="dua-status" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
     </section>
   </main>
 
-  <a class="donate-link" href="https://link.saspay.me/iqkh5g7kpl8" target="_blank" rel="noopener noreferrer" aria-label="Faire un don à partir de 500, ouvrir le paiement SASPAY dans un nouvel onglet">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 8.5 16h6l5.5-4a1.8 1.8 0 0 0-2.1-2.8L14 12"/><path d="M4 13.5V19h10.3a3 3 0 0 0 1.8-.6L21 14"/><path d="M9.5 8.5a2 2 0 0 1 3.4-1.4 2 2 0 0 1 3.4 1.4c0 1.3-3.4 3.5-3.4 3.5S9.5 9.8 9.5 8.5Z"/></svg>
-    <span>Faire un don le montant de votre choix</span>
-  </a>
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button type="button" data-app-page="reading" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg><span>Lecture</span></button>
+    <button type="button" data-app-page="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.5 8.5 20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/><path d="m18 16 1.2 2.8L22 20l-2.8 1.2L18 24l-1.2-2.8L14 20l2.8-1.2z" transform="translate(0 -2)"/></svg><span>Apprendre</span></button>
+    <button type="button" data-app-page="prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 20v-7a7 7 0 0 1 14 0v7M8 13h8M12 3v2"/><path d="m5 7 2 2m12-2-2 2"/></svg><span>Prières</span></button>
+    <button type="button" data-app-page="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"/><path d="M12 7v7m-3.5-3.5h7"/></svg><span>Du’as</span></button>
+    <button type="button" data-app-page="donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="M8 12h8m-4-4v8"/></svg><span>Don</span></button>
+    <button id="drawer-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+  </nav>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="settings-drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head"><h2 id="drawer-title">Menu</h2><button class="drawer-close" id="drawer-close" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-group">
+      <p class="drawer-label">Paramètres</p>
+      <a class="drawer-link" href="#prayer-section" data-drawer-page="prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>Paramètres de prière</span></a>
+      <label class="drawer-theme" for="theme-select">Thème
+        <select class="theme-select" id="theme-select" aria-label="Choisir un thème">
+          <option value="green">Olivier</option><option value="night">Nuit</option><option value="ocean">Océan</option><option value="rose">Rose</option>
+        </select>
+      </label>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-label">À propos</p>
+      <a class="drawer-link" href="#contact-section" data-drawer-page="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
+      <a class="drawer-link" href="https://wa.me/22897056009" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.1 18.7L4 20l1.3-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.4 3.5 2.5 5.5 6 6l1-1.5-2-1-1 1c-1.6-.7-2.5-1.6-3-3l1-1-1.5-2Z"/></svg><span>WhatsApp · +228 97 056 009</span></a>
+      <a class="drawer-link" href="tel:+22872136773"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-1-1.5 2.5A14 14 0 0 1 6.5 9.5L9 8Z"/></svg><span>Téléphone · +228 72 136 773</span></a>
+      <a class="drawer-link" href="mailto:arimyaosadat.as@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email · arimyaosadat.as@gmail.com</span></a>
+    </div>
+  </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="player" aria-label="Lecteur audio">
     <div class="now-playing"><strong id="player-title">Al-Fatiha</strong><span>Récitation · Mishary Alafasy</span></div>
@@ -1113,6 +1224,107 @@
     document.getElementById("theme-select").addEventListener("change", (event) => applyTheme(event.target.value));
     try { applyTheme(localStorage.getItem("quran-theme") || "green"); }
     catch { applyTheme("green"); }
+
+    const drawer = document.getElementById("settings-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    const drawerOpenButton = document.getElementById("drawer-open");
+    const drawerCloseButton = document.getElementById("drawer-close");
+    let drawerReturnFocus = null;
+
+    function closeDrawer() {
+      drawer.hidden = true;
+      drawerBackdrop.hidden = true;
+      document.body.classList.remove("drawer-open");
+      drawerOpenButton.setAttribute("aria-expanded", "false");
+      if (drawerReturnFocus) drawerReturnFocus.focus();
+    }
+
+    drawerOpenButton.addEventListener("click", () => {
+      drawerReturnFocus = document.activeElement;
+      drawer.hidden = false;
+      drawerBackdrop.hidden = false;
+      document.body.classList.add("drawer-open");
+      drawerOpenButton.setAttribute("aria-expanded", "true");
+      drawerCloseButton.focus();
+    });
+    drawerCloseButton.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (event) => {
+      const pageLink = event.target.closest("[data-drawer-page]");
+      if (!pageLink) return;
+      event.preventDefault();
+      setAppPage(pageLink.dataset.drawerPage);
+      closeDrawer();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (drawer.hidden) return;
+      if (event.key === "Escape") {
+        closeDrawer();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...drawer.querySelectorAll('a[href], button:not(:disabled), select:not(:disabled)')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    const appPages = {
+      reading: [".welcome", ".surah-header", "#bismillah", "#verses", ".hadiths"],
+      learn: ["#tajwid", "#apprendre-arabe"],
+      prayer: ["#prayer-section"],
+      donate: ["#donation-view"],
+      contact: ["#contact-section"],
+      duas: ["#dua-section"]
+    };
+    const contentSections = [...document.querySelector(".content").children];
+
+    function setAppPage(page) {
+      const visibleSections = appPages[page] || appPages.reading;
+      contentSections.forEach((section) => {
+        section.hidden = !visibleSections.some((selector) => section.matches(selector));
+      });
+      document.querySelector(".sidebar").hidden = page !== "reading";
+      document.body.dataset.page = page;
+      document.querySelectorAll("[data-app-page]").forEach((button) => {
+        if (button.dataset.appPage === page) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-app-page]").forEach((button) => {
+      button.addEventListener("click", () => setAppPage(button.dataset.appPage));
+    });
+    document.getElementById("dua-list").addEventListener("click", (event) => {
+      const listenButton = event.target.closest("[data-dua-surah]");
+      if (!listenButton) return;
+      const surahNumber = Number(listenButton.dataset.duaSurah);
+      const ayahNumber = Number(listenButton.dataset.duaAyah);
+      const surah = surahByNumber(surahNumber);
+      const status = listenButton.closest(".dua-card").querySelector(".dua-status");
+      if (!surah || ayahNumber > surah.numberOfAyahs) {
+        status.textContent = "Connectez-vous pour charger l’audio du Coran.";
+        return;
+      }
+      const globalAyahNumber = surahs
+        .filter((item) => item.number < surahNumber)
+        .reduce((count, item) => count + item.numberOfAyahs, ayahNumber);
+      audio.dataset.playlist = "false";
+      document.getElementById("player-title").textContent = `${surah.englishName} · verset ${ayahNumber}`;
+      audio.src = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyahNumber}.mp3`;
+      audio.currentTime = 0;
+      status.textContent = "Récitation en cours…";
+      audio.play().catch(() => {
+        status.textContent = "Lecture impossible. Vérifiez votre connexion puis réessayez.";
+      });
+    });
+    setAppPage("reading");
 
     async function init() {
       updateNetworkStatus();
