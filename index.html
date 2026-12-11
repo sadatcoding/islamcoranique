@@ -85,7 +85,7 @@
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #72a17b; box-shadow: 0 0 0 3px #e6efe6; }
 
     .layout { max-width: 1400px; min-height: calc(100vh - 72px); margin: 0 auto; padding: 36px 5.2% 190px; display: grid; grid-template-columns: 276px minmax(0, 1fr); gap: 42px; }
-    body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout { grid-template-columns: minmax(0, min(850px, 100%)); justify-content: center; }
+    body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout, body[data-page="tasbih"] .layout { grid-template-columns: minmax(0, min(850px, 100%)); justify-content: center; }
     .sidebar { align-self: start; position: sticky; top: 24px; }
     .side-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 15px; }
     .side-heading h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--muted); }
@@ -144,7 +144,7 @@
     .toast { position: fixed; z-index: 10; bottom: 112px; left: 50%; max-width: min(460px, calc(100vw - 32px)); padding: 11px 16px; transform: translate(-50%, 12px); border-radius: 4px; background: #243a2f; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .toast.visible { transform: translate(-50%, 0); opacity: 1; }
 
-    .bottom-nav { position: fixed; z-index: 7; right: 0; bottom: 82px; left: 0; min-height: 68px; padding: 6px max(16px, calc((100vw - 760px) / 2)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; gap: 5px; border-top: 1px solid var(--line); background: var(--player-surface); backdrop-filter: blur(12px); }
+    .bottom-nav { position: fixed; z-index: 7; right: 0; bottom: 82px; left: 0; min-height: 68px; padding: 6px max(10px, calc((100vw - 760px) / 2)); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; gap: 3px; border-top: 1px solid var(--line); background: var(--player-surface); backdrop-filter: blur(12px); }
     .bottom-nav { bottom: 0; height: 72px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); border-top: 0; background: var(--green-dark); }
     .bottom-nav a, .bottom-nav button { min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 7px; background: transparent; color: #e6eee6; text-decoration: none; cursor: pointer; }
     .bottom-nav a:hover, .bottom-nav button:hover { background: rgb(255 255 255 / 10%); color: #fff; }
@@ -215,6 +215,42 @@
     .prayer-time.next { border-color: var(--green); background: var(--green-light); }
     .prayer-time span { display: block; color: var(--muted); font-size: 11px; }
     .prayer-time strong { display: block; margin-top: 5px; color: var(--ink); font-size: 16px; }
+    .prayer-search { display: flex; gap: 8px; margin-top: 14px; }
+    .prayer-search input { min-width: 0; height: 40px; flex: 1; padding: 0 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 12px; }
+    .prayer-search button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--green-dark); color: #fffdf6; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .prayer-next { min-height: 16px; margin: 8px 0 0; color: var(--green); font-size: 11px; }
+    .tasbih-section { max-width: 680px; margin: 30px auto; text-align: center; }
+    .tasbih-section h1 { margin: 0; font-family: Georgia, serif; font-size: 30px; font-weight: 400; }
+    .tasbih-intro { margin: 8px 0 24px; color: var(--muted); font-size: 13px; }
+    .tasbih-count { margin: 10px 0 0; color: var(--green-dark); font-family: Georgia, serif; font-size: 72px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .tasbih-progress { width: min(320px, 100%); height: 6px; margin: 18px auto 8px; overflow: hidden; border-radius: 4px; background: var(--line); }
+    .tasbih-progress span { height: 100%; display: block; background: var(--gold); transition: width .2s ease; }
+    .tasbih-round { margin: 0; color: var(--muted); font-size: 12px; }
+    .tasbih-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tasbih-controls select { height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 12px; }
+    .tasbih-count-button { min-width: 150px; min-height: 54px; padding: 0 22px; border: 0; border-radius: 5px; background: var(--green-dark); color: #fffdf6; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tasbih-reset { min-width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); cursor: pointer; font-size: 12px; }
+    .tasbih-status { min-height: 18px; margin: 12px 0 0; color: var(--green); font-size: 12px; }
+    .calendar-section { max-width: 760px; margin: 24px auto; }
+    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .calendar-head h1 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
+    .calendar-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .calendar-nav { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 20px; cursor: pointer; }
+    .calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .calendar-weekdays { margin-bottom: 5px; }
+    .calendar-weekdays span { padding: 7px 2px; color: var(--muted); text-align: center; font-size: 10px; font-weight: 700; }
+    .calendar-day { min-width: 0; min-height: 60px; padding: 5px 2px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); cursor: pointer; }
+    .calendar-day:hover { border-color: var(--green); background: var(--surface-hover); }
+    .calendar-day.today { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .calendar-day.fast { border-color: var(--green); background: var(--green-light); }
+    .calendar-day span, .calendar-day small { display: block; }
+    .calendar-day span { font-size: 12px; font-weight: 700; }
+    .calendar-day small { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .calendar-fast-heading { margin: 28px 0 10px; font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
+    .fasting-list { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+    .fasting-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .fasting-item button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 11px; cursor: pointer; }
+    .calendar-empty { color: var(--muted); font-size: 12px; }
 
     .tajwid-section { margin: 42px 0; padding-top: 23px; border-top: 1px solid var(--line); }
     .tajwid-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; }
@@ -278,6 +314,7 @@
     .arabic-feedback { min-height: 18px; margin: 10px 0 0; color: var(--green); font-size: 11px; }
 
     .player { position: fixed; z-index: 5; right: 0; bottom: 72px; left: 0; min-height: 82px; padding: 12px max(5.2%, calc((100vw - 1260px) / 2)); display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.5fr) minmax(100px, 1fr); align-items: center; gap: 24px; border-top: 1px solid var(--line); background: var(--player-surface); box-shadow: 0 -7px 25px rgb(34 48 39 / 4%); backdrop-filter: blur(12px); }
+    .player[hidden] { display: none; }
     .now-playing { min-width: 0; }
     .now-playing strong { display: block; overflow: hidden; color: var(--ink); font-family: Georgia, serif; font-size: 15px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
     .now-playing span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
@@ -299,8 +336,8 @@
       .surah-item { width: 100%; min-width: 0; grid-template-columns: 27px minmax(0, 1fr) auto; background: var(--surface); border: 1px solid var(--line); }
       .surah-item.active { border-color: var(--green); }
       .search-wrap { max-width: 440px; }
-      body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout { grid-template-columns: minmax(0, 1fr); justify-content: center; }
-      body[data-page="learn"] .sidebar, body[data-page="prayer"] .sidebar, body[data-page="donate"] .sidebar, body[data-page="contact"] .sidebar, body[data-page="duas"] .sidebar { display: none; }
+      body[data-page="learn"] .layout, body[data-page="prayer"] .layout, body[data-page="donate"] .layout, body[data-page="contact"] .layout, body[data-page="duas"] .layout, body[data-page="tasbih"] .layout { grid-template-columns: minmax(0, 1fr); justify-content: center; }
+      body[data-page="learn"] .sidebar, body[data-page="prayer"] .sidebar, body[data-page="donate"] .sidebar, body[data-page="contact"] .sidebar, body[data-page="duas"] .sidebar, body[data-page="tasbih"] .sidebar { display: none; }
       .welcome { min-height: 155px; padding: 23px; }
       .welcome::after { right: 0; font-size: 205px; }
       .content { max-width: none; }
@@ -311,6 +348,7 @@
       .tajwid-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .prayer-card { margin: 18px 0 20px; padding: 15px 13px; }
       .prayer-head { align-items: flex-start; flex-direction: column; }
+      .prayer-search { align-items: stretch; flex-direction: column; }
       .prayer-grid { grid-template-columns: 1fr; overflow: visible; }
       .prayer-time { padding: 9px 5px; }
       .prayer-time strong { font-size: 14px; }
@@ -403,7 +441,7 @@
       </div>
       <section class="prayer-card" id="prayer-section" aria-labelledby="prayer-heading">
         <div class="prayer-head">
-          <div><h2 class="prayer-title" id="prayer-heading">Heures de prière</h2><p class="prayer-location" id="prayer-location">Détection de votre position…</p></div>
+          <div><h2 class="prayer-title" id="prayer-heading">Heures de prière</h2><p class="prayer-location" id="prayer-location">Détection de votre position…</p><p class="prayer-next" id="prayer-next" aria-live="polite"></p></div>
           <button class="prayer-toggle" id="prayer-toggle" type="button">Activer l’Adhan</button>
         </div>
         <div class="prayer-grid" id="prayer-grid">
@@ -413,6 +451,35 @@
           <div class="prayer-time"><span>Maghrib</span><strong>--:--</strong></div>
           <div class="prayer-time"><span>Isha</span><strong>--:--</strong></div>
         </div>
+        <form class="prayer-search" id="prayer-search-form">
+          <input id="prayer-city" type="text" autocomplete="address-level2" placeholder="Ville, pays (ex. Lomé, Togo)" aria-label="Ville et pays pour calculer les horaires">
+          <button type="submit">Chercher les horaires</button>
+        </form>
+      </section>
+      <section class="tasbih-section" id="tasbih-section" aria-labelledby="tasbih-heading">
+        <h1 id="tasbih-heading">Tasbih</h1>
+        <p class="tasbih-intro">Compteur de dhikr</p>
+        <p class="tasbih-count" id="tasbih-count" aria-live="polite">0</p>
+        <div class="tasbih-progress" role="progressbar" aria-label="Progression du tour" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0"><span id="tasbih-progress-fill" style="width:0%"></span></div>
+        <p class="tasbih-round" id="tasbih-round">Tour 0 · 0 / 33</p>
+        <div class="tasbih-controls">
+          <label for="tasbih-target">Objectif du tour</label>
+          <select id="tasbih-target"><option value="33">33</option><option value="99">99</option><option value="100">100</option></select>
+          <button class="tasbih-count-button" id="tasbih-increment" type="button">Compter</button>
+          <button class="tasbih-reset" id="tasbih-reset" type="button" title="Remettre le compteur à zéro" aria-label="Remettre le compteur à zéro">↺</button>
+        </div>
+        <p class="tasbih-status" id="tasbih-status" aria-live="polite"></p>
+      </section>
+      <section class="calendar-section" id="calendar-section" aria-labelledby="calendar-heading">
+        <div class="calendar-head">
+          <button class="calendar-nav" type="button" data-calendar-shift="-1" aria-label="Mois précédent">‹</button>
+          <div><h1 id="calendar-heading">Calendrier</h1><p id="calendar-date-label"></p></div>
+          <button class="calendar-nav" type="button" data-calendar-shift="1" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Calendrier mensuel"></div>
+        <h2 class="calendar-fast-heading">Mes jours de jeûne</h2>
+        <ul class="fasting-list" id="fasting-list" aria-live="polite"></ul>
       </section>
       <div class="bismillah" id="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="verses" id="verses"><div class="loading"><div class="spinner"></div>Préparation de la lecture…</div></div>
@@ -473,7 +540,7 @@
           </a>
           <a class="contact-link" href="mailto:arimyaosadat.as@gmail.com">
             <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
-            <span class="contact-copy"><span>Email</span><strong>arimyaosadat.as@gmail.com</strong></span>
+            <span  class="contact-copy"><span>Email</span><strong>arimyaosadat.as@gmail.com</strong></span>
           </a>
         </div>
       </section>
@@ -532,6 +599,7 @@
     <button type="button" data-app-page="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.5 8.5 20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/><path d="m18 16 1.2 2.8L22 20l-2.8 1.2L18 24l-1.2-2.8L14 20l2.8-1.2z" transform="translate(0 -2)"/></svg><span>Apprendre</span></button>
     <button type="button" data-app-page="prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 20v-7a7 7 0 0 1 14 0v7M8 13h8M12 3v2"/><path d="m5 7 2 2m12-2-2 2"/></svg><span>Prières</span></button>
     <button type="button" data-app-page="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"/><path d="M12 7v7m-3.5-3.5h7"/></svg><span>Du’as</span></button>
+    <button type="button" data-app-page="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8m-3-4h6"/></svg><span>Tasbih</span></button>
     <button type="button" data-app-page="donate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="M8 12h8m-4-4v8"/></svg><span>Don</span></button>
     <button id="drawer-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
   </nav>
@@ -541,6 +609,8 @@
     <div class="drawer-group">
       <p class="drawer-label">Paramètres</p>
       <a class="drawer-link" href="#prayer-section" data-drawer-page="prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>Paramètres de prière</span></a>
+      <a class="drawer-link" href="#tasbih-section" data-drawer-page="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8m-3-4h6M18 5l2-2"/></svg><span>Tasbih · compteur de dhikr</span></a>
+      <a class="drawer-link" href="#calendar-section" data-drawer-page="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Calendrier et jours de jeûne</span></a>
       <label class="drawer-theme" for="theme-select">Thème
         <select class="theme-select" id="theme-select" aria-label="Choisir un thème">
           <option value="green">Olivier</option><option value="night">Nuit</option><option value="ocean">Océan</option><option value="rose">Rose</option>
@@ -556,7 +626,7 @@
     </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer class="player" aria-label="Lecteur audio">
+  <footer class="player" aria-label="Lecteur audio" hidden>
     <div class="now-playing"><strong id="player-title">Al-Fatiha</strong><span>Récitation · Mishary Alafasy</span></div>
     <audio class="audio" id="audio" controls preload="none" aria-label="Lecture audio de la sourate"></audio>
     <div class="player-actions">
@@ -621,6 +691,12 @@
     let prayerTimer = null;
     let prayerActivated = false;
     let lastPrayerChime = "";
+    const audioCaching = new Set();
+    let tasbihCount = 0;
+    let tasbihTarget = 33;
+    let tasbihAudioContext = null;
+    let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let fastingDays = new Set();
     let tajwidRepeatRemaining = 0;
     let activeArabicModule = "grammar";
     const adhanAudio = new Audio("https://www.islamcan.com/audio/adhan/azan1.mp3");
@@ -866,6 +942,22 @@
       db.close();
     }
 
+    async function cacheSurahAudio(number) {
+      if (!navigator.onLine || audioCaching.has(number)) return;
+      audioCaching.add(number);
+      try {
+        if (await audioFromCache(number)) return;
+        const response = await fetch(`${AUDIO_BASE}/${number}.mp3`);
+        if (!response.ok) return;
+        await saveAudio(number, await response.blob());
+        if (selectedSurah === number) updateDownloadState(true);
+      } catch {
+        // Keep playback uninterrupted if offline storage is unavailable.
+      } finally {
+        audioCaching.delete(number);
+      }
+    }
+
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
@@ -1032,9 +1124,15 @@
     });
     document.getElementById("search").addEventListener("input", (event) => renderSurahList(event.target.value));
     downloadButton.addEventListener("click", downloadSelectedAudio);
+    audio.addEventListener("play", () => {
+      document.querySelector(".player").hidden = false;
+      if (audio.dataset.playlist === "true") cacheSurahAudio(selectedSurah);
+    });
+    audio.addEventListener("pause", () => { document.querySelector(".player").hidden = true; });
     document.getElementById("previous-button").addEventListener("click", () => loadSurah(Math.max(1, selectedSurah - 1)));
     document.getElementById("next-button").addEventListener("click", () => loadSurah(Math.min(surahs.length, selectedSurah + 1)));
     audio.addEventListener("ended", () => {
+      document.querySelector(".player").hidden = true;
       if (tajwidRepeatRemaining > 1) {
         tajwidRepeatRemaining -= 1;
         document.getElementById("tajwid-audio-status").textContent = `Écoute ${4 - tajwidRepeatRemaining} sur 3…`;
@@ -1117,12 +1215,10 @@
           break;
         }
       }
-      if (!nextName) {
-        document.getElementById("prayer-location").textContent = "Toutes les prières du jour sont passées";
-      } else {
-        const prayerLabels = { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" };
-        document.getElementById("prayer-location").textContent = `Prochaine prière : ${prayerLabels[nextName]} à ${prayerTimes[nextName]}`;
-      }
+      const nextElement = document.getElementById("prayer-next");
+      nextElement.textContent = nextName
+        ? `Prochaine prière : ${nextName} à ${prayerTimes[nextName]}`
+        : "Toutes les prières du jour sont passées";
     }
 
     function localApiDate() {
@@ -1130,19 +1226,36 @@
       return [String(now.getDate()).padStart(2, "0"), String(now.getMonth() + 1).padStart(2, "0"), now.getFullYear()].join("-");
     }
 
-    async function fetchPrayerTimes(latitude, longitude) {
+    async function fetchPrayerTimes(latitude, longitude, locationLabel = "") {
       try {
         const date = localApiDate();
         const response = await fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${latitude}&longitude=${longitude}&method=2`);
         if (!response.ok) throw new Error("Horaires indisponibles");
         const payload = await response.json();
         renderPrayerTimes(payload.data);
-        const city = payload.data.meta?.timezone || `${Number(latitude).toFixed(2)}, ${Number(longitude).toFixed(2)}`;
+        const city = locationLabel || payload.data.meta?.timezone || `${Number(latitude).toFixed(2)}, ${Number(longitude).toFixed(2)}`;
         document.getElementById("prayer-location").textContent = city;
         updateNextPrayer();
-        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date: date, timings: payload.data.timings })); } catch {}
+        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date, timings: payload.data.timings, location: city })); } catch {}
       } catch {
-        document.getElementById("prayer-location").textContent = "Horaires momentanément indisponibles";
+        if (!prayerTimes) document.getElementById("prayer-location").textContent = "Horaires indisponibles. Recherchez une ville.";
+      }
+    }
+
+    async function fetchPrayerTimesByAddress(address) {
+      const locationElement = document.getElementById("prayer-location");
+      locationElement.textContent = "Recherche des horaires…";
+      try {
+        const date = localApiDate();
+        const response = await fetch(`https://api.aladhan.com/v1/timingsByAddress/${date}?address=${encodeURIComponent(address)}&method=2`);
+        if (!response.ok) throw new Error("Horaires indisponibles");
+        const payload = await response.json();
+        if (payload.code !== 200 || !payload.data?.timings) throw new Error("Ville introuvable");
+        renderPrayerTimes(payload.data);
+        locationElement.textContent = address;
+        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date, timings: payload.data.timings, location: address })); } catch {}
+      } catch {
+        locationElement.textContent = "Ville introuvable ou connexion indisponible. Réessayez.";
       }
     }
 
@@ -1153,19 +1266,20 @@
         const today = localApiDate();
         if (cached.date !== today) return;
         renderPrayerTimes({ timings: cached.timings });
+        document.getElementById("prayer-location").textContent = cached.location || "Horaires enregistrés sur cet appareil";
       } catch {}
     }
 
     function requestPrayerLocation() {
       loadCachedPrayerTimes();
       if (!navigator.geolocation) {
-        document.getElementById("prayer-location").textContent = "Géolocalisation non disponible";
+        if (!prayerTimes) document.getElementById("prayer-location").textContent = "Recherchez votre ville pour afficher les horaires.";
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (position) => fetchPrayerTimes(position.coords.latitude, position.coords.longitude),
         () => {
-          if (!prayerTimes) document.getElementById("prayer-location").textContent = "Position refusée : autorisez-la pour les horaires";
+          if (!prayerTimes) document.getElementById("prayer-location").textContent = "Position refusée. Recherchez votre ville ci-dessous.";
         },
         { enableHighAccuracy: false, timeout: 8000, maximumAge: 1800000 }
       );
@@ -1225,6 +1339,131 @@
     try { applyTheme(localStorage.getItem("quran-theme") || "green"); }
     catch { applyTheme("green"); }
 
+    function renderTasbih() {
+      const progress = tasbihCount % tasbihTarget;
+      const progressBar = document.querySelector(".tasbih-progress");
+      document.getElementById("tasbih-count").textContent = tasbihCount.toLocaleString("fr-FR");
+      document.getElementById("tasbih-round").textContent = `Tour ${Math.floor(tasbihCount / tasbihTarget)} · ${progress} / ${tasbihTarget}`;
+      document.getElementById("tasbih-progress-fill").style.width = `${(progress / tasbihTarget) * 100}%`;
+      progressBar.setAttribute("aria-valuemax", String(tasbihTarget));
+      progressBar.setAttribute("aria-valuenow", String(progress));
+    }
+
+    function playTasbihSound(objectiveReached) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      try {
+        if (!tasbihAudioContext) tasbihAudioContext = new AudioContextClass();
+        if (tasbihAudioContext.state === "suspended") tasbihAudioContext.resume();
+        const frequencies = objectiveReached ? [659, 784, 988] : [880];
+        frequencies.forEach((frequency, index) => {
+          const start = tasbihAudioContext.currentTime + index * 0.13;
+          const oscillator = tasbihAudioContext.createOscillator();
+          const gain = tasbihAudioContext.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(objectiveReached ? 0.12 : 0.07, start + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.11);
+          oscillator.connect(gain);
+          gain.connect(tasbihAudioContext.destination);
+          oscillator.start(start);
+          oscillator.stop(start + 0.12);
+        });
+      } catch {}
+    }
+
+    const hijriDateFormatter = new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" });
+    const hijriDayFormatter = new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura", { day: "numeric" });
+    const gregorianDateFormatter = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+    function calendarDateKey(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderFastingList() {
+      const list = document.getElementById("fasting-list");
+      const dates = [...fastingDays].sort();
+      list.innerHTML = dates.length ? dates.map((key) => {
+        const [year, month, day] = key.split("-").map(Number);
+        const date = new Date(year, month - 1, day, 12);
+        return `<li class="fasting-item"><time datetime="${key}">${gregorianDateFormatter.format(date)} · ${hijriDateFormatter.format(date)}</time><button type="button" data-fast-remove="${key}">Retirer</button></li>`;
+      }).join("") : '<li class="calendar-empty">Aucun jour programmé.</li>';
+    }
+
+    function renderCalendar() {
+      const year = calendarMonth.getFullYear();
+      const month = calendarMonth.getMonth();
+      const monthLabel = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(calendarMonth);
+      document.getElementById("calendar-heading").textContent = monthLabel.charAt(0).toLocaleUpperCase("fr-FR") + monthLabel.slice(1);
+      const now = new Date();
+      document.getElementById("calendar-date-label").textContent = `Aujourd’hui : ${gregorianDateFormatter.format(now)} · ${hijriDateFormatter.format(now)}`;
+      const firstOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const blanks = Array.from({ length: firstOffset }, () => '<span aria-hidden="true"></span>').join("");
+      const days = Array.from({ length: daysInMonth }, (_, index) => {
+        const date = new Date(year, month, index + 1, 12);
+        const key = calendarDateKey(date);
+        const fasting = fastingDays.has(key);
+        const today = key === calendarDateKey(now);
+        return `<button class="calendar-day${today ? " today" : ""}${fasting ? " fast" : ""}" type="button" data-calendar-date="${key}" aria-pressed="${fasting}" aria-label="${gregorianDateFormatter.format(date)}${fasting ? ", jeûne programmé" : ""}"><span>${index + 1}</span><small>${hijriDayFormatter.format(date)}</small></button>`;
+      }).join("");
+      document.getElementById("calendar-grid").innerHTML = blanks + days;
+      renderFastingList();
+    }
+
+    function toggleFastingDate(key) {
+      if (fastingDays.has(key)) fastingDays.delete(key);
+      else fastingDays.add(key);
+      try { localStorage.setItem("quran-fasting-days", JSON.stringify([...fastingDays])); } catch {}
+      renderCalendar();
+    }
+
+    try {
+      tasbihCount = Math.max(0, Number(localStorage.getItem("quran-tasbih-count")) || 0);
+      const savedTarget = Number(localStorage.getItem("quran-tasbih-target"));
+      if ([33, 99, 100].includes(savedTarget)) tasbihTarget = savedTarget;
+      const savedFastingDays = JSON.parse(localStorage.getItem("quran-fasting-days") || "[]");
+      if (Array.isArray(savedFastingDays)) fastingDays = new Set(savedFastingDays.filter((key) => /^\d{4}-\d{2}-\d{2}$/.test(key)));
+    } catch {}
+    document.getElementById("tasbih-target").value = String(tasbihTarget);
+    document.getElementById("tasbih-increment").addEventListener("click", () => {
+      tasbihCount += 1;
+      try { localStorage.setItem("quran-tasbih-count", String(tasbihCount)); } catch {}
+      const objectiveReached = tasbihCount % tasbihTarget === 0;
+      playTasbihSound(objectiveReached);
+      document.getElementById("tasbih-status").textContent = objectiveReached ? `Objectif de ${tasbihTarget} atteint.` : "";
+      renderTasbih();
+    });
+    document.getElementById("tasbih-target").addEventListener("change", (event) => {
+      tasbihTarget = Number(event.target.value);
+      try { localStorage.setItem("quran-tasbih-target", String(tasbihTarget)); } catch {}
+      document.getElementById("tasbih-status").textContent = "";
+      renderTasbih();
+    });
+    document.getElementById("tasbih-reset").addEventListener("click", () => {
+      tasbihCount = 0;
+      try { localStorage.setItem("quran-tasbih-count", "0"); } catch {}
+      document.getElementById("tasbih-status").textContent = "Compteur remis à zéro.";
+      renderTasbih();
+    });
+    renderTasbih();
+    renderCalendar();
+    document.getElementById("calendar-grid").addEventListener("click", (event) => {
+      const dateButton = event.target.closest("[data-calendar-date]");
+      if (dateButton) toggleFastingDate(dateButton.dataset.calendarDate);
+    });
+    document.getElementById("fasting-list").addEventListener("click", (event) => {
+      const removeButton = event.target.closest("[data-fast-remove]");
+      if (removeButton) toggleFastingDate(removeButton.dataset.fastRemove);
+    });
+    document.querySelectorAll("[data-calendar-shift]").forEach((button) => {
+      button.addEventListener("click", () => {
+        calendarMonth.setMonth(calendarMonth.getMonth() + Number(button.dataset.calendarShift));
+        renderCalendar();
+      });
+    });
+
     const drawer = document.getElementById("settings-drawer");
     const drawerBackdrop = document.getElementById("drawer-backdrop");
     const drawerOpenButton = document.getElementById("drawer-open");
@@ -1256,6 +1495,11 @@
       setAppPage(pageLink.dataset.drawerPage);
       closeDrawer();
     });
+    document.getElementById("prayer-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const address = document.getElementById("prayer-city").value.trim();
+      if (address) fetchPrayerTimesByAddress(address);
+    });
     document.addEventListener("keydown", (event) => {
       if (drawer.hidden) return;
       if (event.key === "Escape") {
@@ -1278,6 +1522,8 @@
       reading: [".welcome", ".surah-header", "#bismillah", "#verses", ".hadiths"],
       learn: ["#tajwid", "#apprendre-arabe"],
       prayer: ["#prayer-section"],
+      tasbih: ["#tasbih-section"],
+      calendar: ["#calendar-section"],
       donate: ["#donation-view"],
       contact: ["#contact-section"],
       duas: ["#dua-section"]
@@ -1290,6 +1536,7 @@
         section.hidden = !visibleSections.some((selector) => section.matches(selector));
       });
       document.querySelector(".sidebar").hidden = page !== "reading";
+      document.querySelector(".player").hidden = audio.paused;
       document.body.dataset.page = page;
       document.querySelectorAll("[data-app-page]").forEach((button) => {
         if (button.dataset.appPage === page) button.setAttribute("aria-current", "page");
