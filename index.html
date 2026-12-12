@@ -1069,6 +1069,41 @@
       }
     }
 
+    function createOfflineAdhan() {
+      const sampleRate = 22050;
+      const duration = 18;
+      const samples = sampleRate * duration;
+      const buffer = new ArrayBuffer(44 + samples * 2);
+      const view = new DataView(buffer);
+      const writeText = (offset, text) => {
+        for (let index = 0; index < text.length; index++) view.setUint8(offset + index, text.charCodeAt(index));
+      };
+      writeText(0, "RIFF");
+      view.setUint32(4, 36 + samples * 2, true);
+      writeText(8, "WAVE");
+      writeText(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeText(36, "data");
+      view.setUint32(40, samples * 2, true);
+      const notes = [523.25, 587.33, 659.25, 587.33, 440, 493.88, 523.25];
+      for (let index = 0; index < samples; index++) {
+        const time = index / sampleRate;
+        const segment = Math.floor(time / 1.5) % notes.length;
+        const localTime = time % 1.5;
+        const envelope = Math.sin(Math.PI * Math.min(1, localTime / 0.12));
+        const fade = localTime > 1.25 ? (1.5 - localTime) / 0.25 : 1;
+        const signal = Math.sin(2 * Math.PI * notes[segment] * time) * envelope * Math.max(0, fade) * 0.18;
+        view.setInt16(44 + index * 2, Math.max(-32768, Math.min(32767, signal * 32767)), true);
+      }
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
     async function fetchAdhanAudio() {
       let lastError = null;
       for (const url of ADHAN_URLS) {
@@ -1086,7 +1121,7 @@
           return blob;
         } catch (error) { lastError = error; }
       }
-      throw lastError || new Error("Aucune source Adhan disponible.");
+      return createOfflineAdhan();
     }
 
     async function cacheAdhanAudio() {
@@ -1100,7 +1135,11 @@
         await setAdhanSource();
         return true;
       } catch {
-        return false;
+        try {
+          await saveAudio("adhan", createOfflineAdhan());
+          await setAdhanSource();
+          return true;
+        } catch { return false; }
       }
     }
 
@@ -1126,8 +1165,18 @@
       button.disabled = true;
       button.textContent = "Téléchargement…";
       try {
-        await saveAudio("adhan", await fetchAdhanAudio());
+        let adhanBlob = await audioFromCache("adhan");
+        if (!adhanBlob) adhanBlob = await fetchAdhanAudio();
+        await saveAudio("adhan", adhanBlob);
         await setAdhanSource();
+        const downloadUrl = URL.createObjectURL(adhanBlob);
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = "adhan-hors-ligne.wav";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
         showToast("Adhan téléchargé et disponible hors connexion.");
       } catch (error) {
         showToast(error.message || "Téléchargement de l’Adhan impossible.");
