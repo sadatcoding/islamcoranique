@@ -220,6 +220,8 @@
     .prayer-location { margin-top: 4px; color: var(--muted); font-size: 11px; }
     .prayer-toggle { min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; }
     .prayer-toggle.active { border-color: var(--green); background: var(--green-light); }
+    .adhan-download { min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .adhan-download.downloaded { border-color: var(--green); background: var(--green-light); }
     .prayer-grid { margin-top: 15px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
     .prayer-time { min-width: 0; padding: 11px 7px; border: 1px solid var(--line); border-radius: 4px; text-align: center; }
     .prayer-time.next { border-color: var(--green); background: var(--green-light); }
@@ -255,7 +257,10 @@
     .tasbih-reset { min-width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); cursor: pointer; font-size: 12px; }
     .tasbih-status { min-height: 18px; margin: 12px 0 0; color: var(--green); font-size: 12px; }
     .calendar-section { max-width: 760px; margin: 24px auto; }
-    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .calendar-calendars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .calendar-panel { min-width: 0; }
+    .calendar-panel-title { margin: 0 0 9px; font-family: Georgia, serif; font-size: 17px; font-weight: 400; }
+    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .calendar-head h1 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
     .calendar-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
     .calendar-nav { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 20px; cursor: pointer; }
@@ -274,6 +279,10 @@
     .fasting-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
     .fasting-item button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 11px; cursor: pointer; }
     .calendar-empty { color: var(--muted); font-size: 12px; }
+    .calendar-hijri { direction: rtl; }
+    .calendar-hijri .calendar-head { direction: ltr; }
+    .calendar-hijri .calendar-day.ramadan { border-color: var(--gold); background: var(--notice-bg); }
+    @media (max-width: 680px) { .calendar-calendars { grid-template-columns: minmax(0, 1fr); } }
 
     .tajwid-section { margin: 42px 0; padding-top: 23px; border-top: 1px solid var(--line); }
     .tajwid-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; }
@@ -469,7 +478,10 @@
       <section class="prayer-card" id="prayer-section" aria-labelledby="prayer-heading">
         <div class="prayer-head">
           <div><h2 class="prayer-title" id="prayer-heading">Heures de prière</h2><p class="prayer-location" id="prayer-location">Détection de votre position…</p><p class="prayer-next" id="prayer-next" aria-live="polite"></p></div>
-          <button class="prayer-toggle" id="prayer-toggle" type="button">Activer l’Adhan</button>
+          <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px">
+            <button class="adhan-download" id="adhan-download-button" type="button">Télécharger l’Adhan</button>
+            <button class="prayer-toggle" id="prayer-toggle" type="button">Activer l’Adhan</button>
+          </div>
         </div>
         <div class="prayer-grid" id="prayer-grid">
           <div class="prayer-time"><span>Fajr</span><strong>--:--</strong></div>
@@ -509,13 +521,30 @@
         <p class="tasbih-status" id="tasbih-status" aria-live="polite"></p>
       </section>
       <section class="calendar-section" id="calendar-section" aria-labelledby="calendar-heading">
-        <div class="calendar-head">
-          <button class="calendar-nav" type="button" data-calendar-shift="-1" aria-label="Mois précédent">‹</button>
-          <div><h1 id="calendar-heading">Calendrier</h1><p id="calendar-date-label"></p></div>
-          <button class="calendar-nav" type="button" data-calendar-shift="1" aria-label="Mois suivant">›</button>
+        <h1 id="calendar-heading">Calendriers</h1>
+        <p id="calendar-date-label" class="calendar-empty"></p>
+        <div class="calendar-calendars">
+          <section class="calendar-panel" aria-labelledby="gregorian-calendar-heading">
+            <h2 class="calendar-panel-title" id="gregorian-calendar-heading">Calendrier grégorien</h2>
+            <div class="calendar-head">
+              <button class="calendar-nav" type="button" data-calendar-shift="-1" aria-label="Mois grégorien précédent">‹</button>
+              <strong id="gregorian-calendar-label"></strong>
+              <button class="calendar-nav" type="button" data-calendar-shift="1" aria-label="Mois grégorien suivant">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Calendrier grégorien mensuel"></div>
+          </section>
+          <section class="calendar-panel calendar-hijri" lang="ar" dir="rtl" aria-labelledby="hijri-calendar-heading">
+            <h2 class="calendar-panel-title" id="hijri-calendar-heading">التقويم الهجري</h2>
+            <div class="calendar-head">
+              <button class="calendar-nav" type="button" data-hijri-shift="-1" aria-label="Mois hijri précédent">‹</button>
+              <strong id="hijri-calendar-label"></strong>
+              <button class="calendar-nav" type="button" data-hijri-shift="1" aria-label="Mois hijri suivant">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>إث</span><span>ث</span><span>أر</span><span>خ</span><span>ج</span><span>س</span><span>أح</span></div>
+            <div class="calendar-grid" id="hijri-calendar-grid" aria-label="التقويم الهجري"></div>
+          </section>
         </div>
-        <div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
-        <div class="calendar-grid" id="calendar-grid" aria-label="Calendrier mensuel"></div>
         <h2 class="calendar-fast-heading">Mes jours de jeûne</h2>
         <ul class="fasting-list" id="fasting-list" aria-live="polite"></ul>
         <div class="suhoor-alarm">
@@ -630,7 +659,8 @@
         </select>
       </label>
       <button class="install-button" id="install-app-button" type="button" hidden>Installer l’application</button>
-      <p class="ios-install-note" id="ios-install-note" hidden>Sur iPhone ou iPad : ouvre le menu Partager Safari, puis « Sur l’écran d’accueil ».</p>
+      <p class="ios-install-note" id="ios-install-note" hidden>Sur iPhone/iPad : ouvre Safari, touche Partager, puis « Sur l’écran d’accueil ».</p>
+      <p class="ios-install-note" id="desktop-install-note" hidden>Sur ordinateur : utilise Chrome ou Edge, puis ouvre le menu du navigateur et choisis « Installer l’application ».</p>
     </div>
     <div class="drawer-group">
       <p class="drawer-label">À propos</p>
@@ -653,8 +683,13 @@
   <script>
     const API = "https://api.alquran.cloud/v1";
     const AUDIO_BASE = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy";
+    const SURAH_AUDIO_URLS = (number) => [
+      `${AUDIO_BASE}/${number}.mp3`,
+      `https://server8.mp3quran.net/afs/${String(number).padStart(3, "0")}.mp3`
+    ];
     const DB_NAME = "islam-coranique-offline";
     const DB_STORE = "audio";
+    const CACHE_PREFIX = "islam-coranique-shell-";
     const surahList = document.getElementById("surah-list");
     const versesElement = document.getElementById("verses");
     const audio = document.getElementById("audio");
@@ -719,7 +754,11 @@
     let tajwidRepeatRemaining = 0;
     let activeArabicModule = "grammar";
     let activeDuaFilter = "Toutes";
-    const ADHAN_URL = "https://www.islamcan.com/audio/adhan/azan1.mp3";
+    const ADHAN_URLS = [
+      "https://www.islamcan.com/audio/adhan/azan1.mp3",
+      "https://www.islamcan.com/audio/adhan/azan2.mp3"
+    ];
+    const ADHAN_URL = ADHAN_URLS[0];
     const adhanAudio = new Audio(ADHAN_URL);
     adhanAudio.preload = "none";
     let adhanObjectUrl = "";
@@ -966,6 +1005,10 @@
       });
     }
 
+    async function audioCacheUrl(number) {
+      return `${location.origin}${location.pathname.replace(/[^/]*$/, "")}offline-audio/${number}.mp3`;
+    }
+
     async function audioFromCache(number) {
       try {
         const db = await openDatabase();
@@ -976,20 +1019,42 @@
           request.onerror = () => reject(request.error);
         });
         db.close();
-        return blob;
+        if (blob) return blob;
+      } catch {}
+
+      try {
+        if (!("caches" in window)) return null;
+        const cache = await caches.open(`${CACHE_PREFIX}audio`);
+        const response = await cache.match(await audioCacheUrl(number));
+        return response ? await response.blob() : null;
       } catch { return null; }
-    } 
+    }
 
     async function saveAudio(number, blob) {
-      const db = await openDatabase();
-      await new Promise((resolve, reject) => {
-        const transaction = db.transaction(DB_STORE, "readwrite");
-        transaction.objectStore(DB_STORE).put(blob, String(number));
-        transaction.oncomplete = resolve;
-        transaction.onerror = () => reject(transaction.error);
-        transaction.onabort = () => reject(transaction.error);
-      });
-      db.close();
+      let saved = false;
+      try {
+        const db = await openDatabase();
+        await new Promise((resolve, reject) => {
+          const transaction = db.transaction(DB_STORE, "readwrite");
+          transaction.objectStore(DB_STORE).put(blob, String(number));
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+          transaction.onabort = () => reject(transaction.error);
+        });
+        db.close();
+        saved = true;
+      } catch {}
+
+      try {
+        if ("caches" in window) {
+          const cache = await caches.open(`${CACHE_PREFIX}audio`);
+          await cache.put(await audioCacheUrl(number), new Response(blob, {
+            headers: { "Content-Type": blob.type || "audio/mpeg" }
+          }));
+          saved = true;
+        }
+      } catch {}
+      if (!saved) throw new Error("Le stockage hors ligne est indisponible sur cet appareil.");
     }
 
     async function setAdhanSource() {
@@ -1004,17 +1069,94 @@
       }
     }
 
-    async function cacheAdhanAudio() {
-      if (!navigator.onLine) return;
-      if (await audioFromCache("adhan")) return;
-      try {
-        const response = await fetch(ADHAN_URL);
-        if (!response.ok) return;
-        await saveAudio("adhan", await response.blob());
-        await setAdhanSource();
-      } catch {
-        // La lecture réseau reste disponible tant que l'hôte peut être joint.
+    async function fetchAdhanAudio() {
+      let lastError = null;
+      for (const url of ADHAN_URLS) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            lastError = new Error(`Adhan indisponible (${response.status}).`);
+            continue;
+          }
+          const blob = await response.blob();
+          if (blob.size < 1000) {
+            lastError = new Error("La source Adhan a retourné un fichier vide.");
+            continue;
+          }
+          return blob;
+        } catch (error) { lastError = error; }
       }
+      throw lastError || new Error("Aucune source Adhan disponible.");
+    }
+
+    async function cacheAdhanAudio() {
+      if (!navigator.onLine) return false;
+      if (await audioFromCache("adhan")) {
+        await setAdhanSource();
+        return true;
+      }
+      try {
+        await saveAudio("adhan", await fetchAdhanAudio());
+        await setAdhanSource();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function updateAdhanDownloadState() {
+      const button = document.getElementById("adhan-download-button");
+      const downloaded = Boolean(await audioFromCache("adhan"));
+      button.classList.toggle("downloaded", downloaded);
+      button.textContent = downloaded ? "Adhan hors ligne" : "Télécharger l’Adhan";
+    }
+
+    async function downloadAdhan() {
+      const button = document.getElementById("adhan-download-button");
+      if (!navigator.onLine) {
+        if (await audioFromCache("adhan")) {
+          await setAdhanSource();
+          showToast("Adhan déjà disponible hors connexion.");
+        } else {
+          showToast("Connectez-vous une fois pour télécharger l’Adhan.");
+        }
+        await updateAdhanDownloadState();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Téléchargement…";
+      try {
+        await saveAudio("adhan", await fetchAdhanAudio());
+        await setAdhanSource();
+        showToast("Adhan téléchargé et disponible hors connexion.");
+      } catch (error) {
+        showToast(error.message || "Téléchargement de l’Adhan impossible.");
+      } finally {
+        button.disabled = false;
+        await updateAdhanDownloadState();
+      }
+    }
+
+    async function fetchSurahAudio(number) {
+      let lastError = null;
+      for (const url of SURAH_AUDIO_URLS(number)) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            lastError = new Error(`Source audio indisponible (${response.status}).`);
+            continue;
+          }
+          const blob = await response.blob();
+          if (blob.size < 1000) {
+            lastError = new Error("La source audio a retourné un fichier vide.");
+            continue;
+          }
+          return blob;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error("Aucune source audio disponible.");
     }
 
     async function cacheSurahAudio(number) {
@@ -1022,12 +1164,11 @@
       audioCaching.add(number);
       try {
         if (await audioFromCache(number)) return;
-        const response = await fetch(`${AUDIO_BASE}/${number}.mp3`);
-        if (!response.ok) return;
-        await saveAudio(number, await response.blob());
+        const blob = await fetchSurahAudio(number);
+        await saveAudio(number, blob);
         if (selectedSurah === number) updateDownloadState(true);
-      } catch {
-        // Keep playback uninterrupted if offline storage is unavailable.
+      } catch (error) {
+        showToast(error.message || "Impossible de mettre la sourate en cache.");
       } finally {
         audioCaching.delete(number);
       }
@@ -1144,7 +1285,8 @@
         currentAudioUrl = URL.createObjectURL(cachedBlob);
         audio.src = currentAudioUrl;
       } else if (navigator.onLine) {
-        currentAudioUrl = `${AUDIO_BASE}/${number}.mp3`;
+        currentAudioUrl = SURAH_AUDIO_URLS(number)[0];
+        audio.dataset.audioCandidate = "0";
         audio.src = currentAudioUrl;
       } else {
         currentAudioUrl = "";
@@ -1165,22 +1307,21 @@
 
     async function downloadSelectedAudio() {
       const number = selectedSurah;
-      const surah = surahByNumber(number);
+      const surah = surahByNumber(number) || { englishName: `Sourate-${number}` };
       downloadButton.disabled = true;
-      downloadLabel.textContent = "Préparation…";
+      downloadLabel.textContent = "Téléchargement…";
       try {
         let blob = await audioFromCache(number);
         let offlineAvailable = Boolean(blob);
         if (!blob) {
-          if (!navigator.onLine) throw new Error("Connectez-vous pour télécharger cette sourate.");
-          const response = await fetch(`${AUDIO_BASE}/${number}.mp3`);
-          if (!response.ok) throw new Error("Le téléchargement a échoué. Réessayez dans un instant.");
-          blob = await response.blob();
+          if (!navigator.onLine) throw new Error("Connectez-vous une fois pour télécharger cette sourate.");
+          blob = await fetchSurahAudio(number);
           try {
             await saveAudio(number, blob);
             offlineAvailable = true;
-          } catch {
+          } catch (storageError) {
             offlineAvailable = false;
+            showToast(storageError.message);
           }
         }
         const link = document.createElement("a");
@@ -1213,6 +1354,16 @@
     playSurahButton.addEventListener("click", () => loadSurah(selectedSurah, true));
     document.getElementById("search").addEventListener("input", (event) => renderSurahList(event.target.value));
     downloadButton.addEventListener("click", downloadSelectedAudio);
+    audio.addEventListener("error", () => {
+      if (!navigator.onLine || audio.dataset.playlist !== "true") return;
+      const candidate = Number(audio.dataset.audioCandidate || 0) + 1;
+      const urls = SURAH_AUDIO_URLS(selectedSurah);
+      if (candidate >= urls.length) return;
+      audio.dataset.audioCandidate = String(candidate);
+      currentAudioUrl = urls[candidate];
+      audio.src = currentAudioUrl;
+      audio.load();
+    });
     audio.addEventListener("play", () => {
       document.querySelector(".player").hidden = false;
       if (audio.dataset.playlist === "true") cacheSurahAudio(selectedSurah);
@@ -1574,9 +1725,10 @@
       } catch {}
     }
 
-    const hijriDateFormatter = new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" });
-    const hijriDayFormatter = new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura", { day: "numeric" });
+    const hijriDateFormatter = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" });
+    const hijriDayFormatter = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric" });
     const gregorianDateFormatter = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    let hijriReferenceDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate(), 12);
 
     function calendarDateKey(date) {
       return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -1592,11 +1744,50 @@
       }).join("") : '<li class="calendar-empty">Aucun jour programmé.</li>';
     }
 
+    function getHijriParts(date) {
+      return Object.fromEntries(
+        new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" })
+          .formatToParts(date)
+          .filter((part) => part.type !== "literal")
+          .map((part) => [part.type, part.value])
+      );
+    }
+
+    function renderHijriCalendar() {
+      const referenceParts = getHijriParts(hijriReferenceDate);
+      const monthName = referenceParts.month;
+      const yearName = referenceParts.year;
+      document.getElementById("hijri-calendar-label").textContent = `${monthName} ${yearName}`;
+      const days = [];
+      for (let offset = -45; offset <= 45; offset++) {
+        const date = new Date(hijriReferenceDate);
+        date.setDate(date.getDate() + offset);
+        const parts = getHijriParts(date);
+        if (parts.month === monthName && parts.year === yearName) {
+          const key = calendarDateKey(date);
+          const fasting = fastingDays.has(key);
+          const today = key === calendarDateKey(new Date());
+          const ramadan = monthName.includes("رمضان") || monthName.toLocaleLowerCase().includes("ramadan");
+          const gregorianDay = date.getDate();
+          days.push({ date, key, parts, fasting, today, ramadan, gregorianDay });
+        }
+      }
+      days.sort((a, b) => a.date - b.date);
+      if (!days.length) {
+        document.getElementById("hijri-calendar-grid").innerHTML = '<div class="calendar-empty">الشهر غير متاح</div>';
+        return;
+      }
+      const firstOffset = (days[0].date.getDay() + 6) % 7;
+      const blanks = Array.from({ length: firstOffset }, () => '<span aria-hidden="true"></span>').join("");
+      const rendered = days.map((day) => `<button class="calendar-day${day.today ? " today" : ""}${day.fasting ? " fast" : ""}${day.ramadan ? " ramadan" : ""}" type="button" data-calendar-date="${day.key}" aria-pressed="${day.fasting}" aria-label="${hijriDateFormatter.format(day.date)}"><span>${hijriDayFormatter.format(day.date)}</span><small>${day.gregorianDay} ${new Intl.DateTimeFormat("fr-FR", { month: "short" }).format(day.date)}</small></button>`).join("");
+      document.getElementById("hijri-calendar-grid").innerHTML = blanks + rendered;
+    }
+
     function renderCalendar() {
       const year = calendarMonth.getFullYear();
       const month = calendarMonth.getMonth();
       const monthLabel = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(calendarMonth);
-      document.getElementById("calendar-heading").textContent = monthLabel.charAt(0).toLocaleUpperCase("fr-FR") + monthLabel.slice(1);
+      document.getElementById("gregorian-calendar-label").textContent = monthLabel.charAt(0).toLocaleUpperCase("fr-FR") + monthLabel.slice(1);
       const now = new Date();
       document.getElementById("calendar-date-label").textContent = `Aujourd’hui : ${gregorianDateFormatter.format(now)} · ${hijriDateFormatter.format(now)}`;
       const firstOffset = (new Date(year, month, 1).getDay() + 6) % 7;
@@ -1610,6 +1801,7 @@
         return `<button class="calendar-day${today ? " today" : ""}${fasting ? " fast" : ""}" type="button" data-calendar-date="${key}" aria-pressed="${fasting}" aria-label="${gregorianDateFormatter.format(date)}${fasting ? ", jeûne programmé" : ""}"><span>${index + 1}</span><small>${hijriDayFormatter.format(date)}</small></button>`;
       }).join("");
       document.getElementById("calendar-grid").innerHTML = blanks + days;
+      renderHijriCalendar();
       renderFastingList();
     }
 
@@ -1654,6 +1846,10 @@
       const dateButton = event.target.closest("[data-calendar-date]");
       if (dateButton) toggleFastingDate(dateButton.dataset.calendarDate);
     });
+    document.getElementById("hijri-calendar-grid").addEventListener("click", (event) => {
+      const dateButton = event.target.closest("[data-calendar-date]");
+      if (dateButton) toggleFastingDate(dateButton.dataset.calendarDate);
+    });
     document.getElementById("fasting-list").addEventListener("click", (event) => {
       const removeButton = event.target.closest("[data-fast-remove]");
       if (removeButton) toggleFastingDate(removeButton.dataset.fastRemove);
@@ -1662,6 +1858,22 @@
       button.addEventListener("click", () => {
         calendarMonth.setMonth(calendarMonth.getMonth() + Number(button.dataset.calendarShift));
         renderCalendar();
+      });
+    });
+    document.querySelectorAll("[data-hijri-shift]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const reference = getHijriParts(hijriReferenceDate);
+        const direction = Number(button.dataset.hijriShift);
+        for (let offset = direction * 28; offset !== direction * 38; offset += direction) {
+          const candidate = new Date(hijriReferenceDate);
+          candidate.setDate(candidate.getDate() + offset);
+          const candidateParts = getHijriParts(candidate);
+          if (candidateParts.month !== reference.month || candidateParts.year !== reference.year) {
+            hijriReferenceDate = candidate;
+            break;
+          }
+        }
+        renderHijriCalendar();
       });
     });
 
@@ -1820,6 +2032,7 @@
     async function init() {
       updateNetworkStatus();
       document.getElementById("prayer-toggle").addEventListener("click", togglePrayerAlarm);
+      document.getElementById("adhan-download-button").addEventListener("click", downloadAdhan);
       document.getElementById("prayer-checklist-grid").addEventListener("change", savePrayerChecklist);
       refreshPrayerChecklist();
       document.getElementById("suhoor-alarm-toggle").addEventListener("click", toggleSuhoorAlarm);
@@ -1852,6 +2065,7 @@
         await loadSurah(1);
       }
       if (!navigator.onLine) {
+        playSurahButton.hidden = !surahs.length;
         if (!surahs.length) {
           surahList.innerHTML = '<div class="notice">Connectez-vous une première fois pour charger la liste des sourates.</div>';
           versesElement.innerHTML = '<div class="empty">Aucune sourate n’a encore été enregistrée sur cet appareil.</div>';
@@ -1900,10 +2114,13 @@
     });
     const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isMobile = /Android|iPad|iPhone|iPod/i.test(navigator.userAgent);
     if (isiOS && !isStandalone) document.getElementById("ios-install-note").hidden = false;
+    if (!isMobile && !isStandalone) document.getElementById("desktop-install-note").hidden = false;
 
     setAdhanSource();
     cacheAdhanAudio();
+    updateAdhanDownloadState();
 
     renderTajwid();
     renderArabicLesson();
