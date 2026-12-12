@@ -125,6 +125,7 @@
     .icon-button svg { width: 17px; height: 17px; flex: 0 0 auto; }
     .icon-button span { font-size: 12px; font-weight: 600; }
     .icon-button.downloaded { border-color: var(--green); background: var(--sidebar-active); color: var(--green); }
+    #play-surah-button[hidden] { display: none; }
 
     .bismillah { padding: 23px 10px 21px; text-align: center; color: var(--green); font-family: "Amiri", serif; font-size: 28px; line-height: 1.6; }
     .verses { display: flex; flex-direction: column; }
@@ -215,6 +216,19 @@
     .prayer-time.next { border-color: var(--green); background: var(--green-light); }
     .prayer-time span { display: block; color: var(--muted); font-size: 11px; }
     .prayer-time strong { display: block; margin-top: 5px; color: var(--ink); font-size: 16px; }
+    .prayer-checklist { margin-top: 23px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .prayer-checklist h3, .suhoor-alarm h3 { margin: 0; font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
+    .prayer-checklist-intro, .suhoor-note { margin: 6px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .prayer-checklist-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .prayer-check { min-width: 0; min-height: 42px; display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 12px; cursor: pointer; }
+    .prayer-check input { width: 16px; height: 16px; flex: 0 0 auto; accent-color: var(--green); }
+    .prayer-check:has(input:checked) { border-color: var(--green); background: var(--green-light); color: var(--green); }
+    .suhoor-alarm { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .suhoor-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .suhoor-controls input { height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
+    .suhoor-controls button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--green-dark); color: #fffdf6; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .suhoor-controls button.active { background: var(--coral); }
+    .suhoor-status { min-height: 16px; margin: 8px 0 0; color: var(--green); font-size: 11px; }
     .prayer-search { display: flex; gap: 8px; margin-top: 14px; }
     .prayer-search input { min-width: 0; height: 40px; flex: 1; padding: 0 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 12px; }
     .prayer-search button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--green-dark); color: #fffdf6; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -352,6 +366,7 @@
       .prayer-grid { grid-template-columns: 1fr; overflow: visible; }
       .prayer-time { padding: 9px 5px; }
       .prayer-time strong { font-size: 14px; }
+      .prayer-checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
       .topbar { height: auto; min-height: 62px; padding: 9px 16px; flex-wrap: wrap; gap: 8px; }
@@ -434,6 +449,9 @@
           <div><h2 id="surah-title">Al-Fatiha</h2><p id="surah-detail">La Mecque · 7 versets</p></div>
         </div>
         <div class="header-actions">
+          <button class="icon-button" id="play-surah-button" type="button" title="Écouter cette sourate" aria-label="Écouter cette sourate" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Lire</span>
+          </button>
           <button class="icon-button" id="download-button" type="button" title="Télécharger pour écouter hors connexion" aria-label="Télécharger pour écouter hors connexion">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 16v4h14v-4"/></svg><span id="download-label">Télécharger</span>
           </button>
@@ -450,6 +468,17 @@
           <div class="prayer-time"><span>Asr</span><strong>--:--</strong></div>
           <div class="prayer-time"><span>Maghrib</span><strong>--:--</strong></div>
           <div class="prayer-time"><span>Isha</span><strong>--:--</strong></div>
+        </div>
+        <div class="prayer-checklist" aria-labelledby="prayer-checklist-heading">
+          <h3 id="prayer-checklist-heading">Mes prières aujourd’hui</h3>
+          <p class="prayer-checklist-intro" id="prayer-checklist-progress" aria-live="polite"></p>
+          <div class="prayer-checklist-grid" id="prayer-checklist-grid">
+            <label class="prayer-check"><input type="checkbox" data-prayer-check="Fajr"><span>Fajr</span></label>
+            <label class="prayer-check"><input type="checkbox" data-prayer-check="Dhuhr"><span>Dhuhr</span></label>
+            <label class="prayer-check"><input type="checkbox" data-prayer-check="Asr"><span>Asr</span></label>
+            <label class="prayer-check"><input type="checkbox" data-prayer-check="Maghrib"><span>Maghrib</span></label>
+            <label class="prayer-check"><input type="checkbox" data-prayer-check="Isha"><span>Isha</span></label>
+          </div>
         </div>
         <form class="prayer-search" id="prayer-search-form">
           <input id="prayer-city" type="text" autocomplete="address-level2" placeholder="Ville, pays (ex. Lomé, Togo)" aria-label="Ville et pays pour calculer les horaires">
@@ -480,6 +509,16 @@
         <div class="calendar-grid" id="calendar-grid" aria-label="Calendrier mensuel"></div>
         <h2 class="calendar-fast-heading">Mes jours de jeûne</h2>
         <ul class="fasting-list" id="fasting-list" aria-live="polite"></ul>
+        <div class="suhoor-alarm">
+          <h3>Réveil pour le suhoor</h3>
+          <p class="suhoor-note">L’alarme quotidienne fonctionne tant que cette page reste ouverte.</p>
+          <div class="suhoor-controls">
+            <label for="suhoor-time">Heure</label>
+            <input id="suhoor-time" type="time" value="04:30">
+            <button id="suhoor-alarm-toggle" type="button" aria-pressed="false">Activer le réveil</button>
+          </div>
+          <p class="suhoor-status" id="suhoor-status" aria-live="polite"></p>
+        </div>
       </section>
       <div class="bismillah" id="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="verses" id="verses"><div class="loading"><div class="spinner"></div>Préparation de la lecture…</div></div>
@@ -643,6 +682,7 @@
     const surahList = document.getElementById("surah-list");
     const versesElement = document.getElementById("verses");
     const audio = document.getElementById("audio");
+    const playSurahButton = document.getElementById("play-surah-button");
     const downloadButton = document.getElementById("download-button");
     const downloadLabel = document.getElementById("download-label");
     const tajwidLessons = [
@@ -691,6 +731,9 @@
     let prayerTimer = null;
     let prayerActivated = false;
     let lastPrayerChime = "";
+    let suhoorAlarm = { enabled: false, time: "04:30" };
+    let lastSuhoorAlarm = "";
+    let prayerChecklistDate = "";
     const audioCaching = new Set();
     let tasbihCount = 0;
     let tasbihTarget = 33;
@@ -1120,8 +1163,12 @@
 
     surahList.addEventListener("click", (event) => {
       const button = event.target.closest("[data-number]");
-      if (button) loadSurah(Number(button.dataset.number));
+      if (button) {
+        playSurahButton.hidden = false;
+        loadSurah(Number(button.dataset.number));
+      }
     });
+    playSurahButton.addEventListener("click", () => loadSurah(selectedSurah, true));
     document.getElementById("search").addEventListener("input", (event) => renderSurahList(event.target.value));
     downloadButton.addEventListener("click", downloadSelectedAudio);
     audio.addEventListener("play", () => {
@@ -1318,6 +1365,91 @@
       button.textContent = "Adhan activé";
       try { localStorage.setItem("quran-adhan", "true"); } catch {}
       showToast("Adhan activé pour les cinq prières.");
+    }
+
+    function updatePrayerChecklistProgress() {
+      const checkedCount = [...document.querySelectorAll("[data-prayer-check]")].filter((checkbox) => checkbox.checked).length;
+      document.getElementById("prayer-checklist-progress").textContent = `${checkedCount} / 5 prières cochées aujourd’hui.`;
+    }
+
+    function refreshPrayerChecklist() {
+      const today = calendarDateKey(new Date());
+      if (prayerChecklistDate === today) return;
+      prayerChecklistDate = today;
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("quran-prayer-checklist") || "null"); } catch {}
+      document.querySelectorAll("[data-prayer-check]").forEach((checkbox) => {
+        checkbox.checked = saved?.date === today && Boolean(saved.prayers?.[checkbox.dataset.prayerCheck]);
+      });
+      updatePrayerChecklistProgress();
+    }
+
+    function savePrayerChecklist() {
+      const prayers = {};
+      document.querySelectorAll("[data-prayer-check]").forEach((checkbox) => {
+        prayers[checkbox.dataset.prayerCheck] = checkbox.checked;
+      });
+      try { localStorage.setItem("quran-prayer-checklist", JSON.stringify({ date: calendarDateKey(new Date()), prayers })); } catch {}
+      updatePrayerChecklistProgress();
+    }
+
+    function updateSuhoorAlarmUI() {
+      const button = document.getElementById("suhoor-alarm-toggle");
+      const status = document.getElementById("suhoor-status");
+      button.classList.toggle("active", suhoorAlarm.enabled);
+      button.setAttribute("aria-pressed", String(suhoorAlarm.enabled));
+      button.textContent = suhoorAlarm.enabled ? "Désactiver le réveil" : "Activer le réveil";
+      status.textContent = suhoorAlarm.enabled ? `Réveil activé chaque jour à ${suhoorAlarm.time}.` : "Réveil désactivé.";
+    }
+
+    function restoreSuhoorAlarm() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("quran-suhoor-alarm") || "null");
+        if (saved && /^([01]\d|2[0-3]):[0-5]\d$/.test(saved.time)) {
+          suhoorAlarm = { enabled: Boolean(saved.enabled), time: saved.time };
+        }
+        lastSuhoorAlarm = localStorage.getItem("quran-suhoor-last") || "";
+      } catch {}
+      document.getElementById("suhoor-time").value = suhoorAlarm.time;
+      updateSuhoorAlarmUI();
+    }
+
+    function saveSuhoorAlarm() {
+      try { localStorage.setItem("quran-suhoor-alarm", JSON.stringify(suhoorAlarm)); } catch {}
+      updateSuhoorAlarmUI();
+    }
+
+    async function toggleSuhoorAlarm() {
+      if (suhoorAlarm.enabled) {
+        suhoorAlarm.enabled = false;
+        saveSuhoorAlarm();
+        showToast("Réveil du suhoor désactivé.");
+        return;
+      }
+      const time = document.getElementById("suhoor-time").value;
+      if (!time) return;
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      suhoorAlarm = { enabled: true, time };
+      saveSuhoorAlarm();
+      showToast(`Réveil du suhoor activé pour ${time}.`);
+    }
+
+    function checkSuhoorAlarm() {
+      if (!suhoorAlarm.enabled) return;
+      const now = new Date();
+      const minute = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const today = calendarDateKey(now);
+      if (minute !== suhoorAlarm.time || lastSuhoorAlarm === today) return;
+      lastSuhoorAlarm = today;
+      try { localStorage.setItem("quran-suhoor-last", today); } catch {}
+      adhanAudio.currentTime = 0;
+      adhanAudio.play().catch(() => {});
+      showToast("C’est l’heure de se réveiller pour le suhoor.");
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Islam Coranique — Réveil du suhoor", { body: "C’est l’heure de se réveiller pour le suhoor." });
+      }
     }
 
     function updateNetworkStatus() {
@@ -1576,6 +1708,15 @@
     async function init() {
       updateNetworkStatus();
       document.getElementById("prayer-toggle").addEventListener("click", togglePrayerAlarm);
+      document.getElementById("prayer-checklist-grid").addEventListener("change", savePrayerChecklist);
+      refreshPrayerChecklist();
+      document.getElementById("suhoor-alarm-toggle").addEventListener("click", toggleSuhoorAlarm);
+      document.getElementById("suhoor-time").addEventListener("change", (event) => {
+        if (!suhoorAlarm.enabled || !event.target.value) return;
+        suhoorAlarm.time = event.target.value;
+        saveSuhoorAlarm();
+      });
+      restoreSuhoorAlarm();
       try { prayerActivated = localStorage.getItem("quran-adhan") === "true"; } catch {}
       if (prayerActivated) {
         document.getElementById("prayer-toggle").classList.add("active");
@@ -1584,7 +1725,13 @@
       requestPrayerLocation();
       updateNextPrayer();
       checkPrayerAlarm();
-      prayerTimer = setInterval(() => { updateNextPrayer(); checkPrayerAlarm(); }, 30000);
+      checkSuhoorAlarm();
+      prayerTimer = setInterval(() => {
+        updateNextPrayer();
+        checkPrayerAlarm();
+        checkSuhoorAlarm();
+        refreshPrayerChecklist();
+      }, 30000);
       surahs = readSurahListCache();
       if (surahs.length) {
         document.getElementById("surah-count").textContent = `${surahs.length} sourates`;
