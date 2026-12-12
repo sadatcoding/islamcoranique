@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Islam Coranique">
   <meta name="description" content="Lisez et écoutez le Coran en arabe avec sa traduction française. Téléchargez les sourates pour les écouter hors connexion.">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.json">
@@ -170,6 +173,9 @@
     .drawer-link:hover { background: var(--surface-hover); }
     .drawer-link svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--green); }
     .drawer-theme { display: grid; gap: 8px; padding: 5px 10px 0; color: var(--muted); font-size: 12px; }
+    .install-button { width: 100%; min-height: 46px; margin-top: 8px; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .install-button[hidden] { display: none; }
+    .ios-install-note { margin: 8px 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-hover); color: var(--quiet-ink); font-size: 11px; line-height: 1.6; }
     .drawer-theme .theme-select { width: 100%; max-width: none; height: 42px; }
     body.drawer-open { overflow: hidden; }
     @keyframes drawer-in { from { opacity: .7; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
@@ -195,9 +201,12 @@
     .dua-section h1 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 400; }
     .dua-intro { margin: 8px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
     .dua-list { display: grid; gap: 12px; }
+    .dua-filter { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .dua-filter-button { min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--quiet-ink); font-size: 11px; cursor: pointer; }
+    .dua-filter-button.active { border-color: var(--green); background: var(--green-light); color: var(--green); }
     .dua-card { padding: 18px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+    .dua-category { display: inline-block; margin-bottom: 8px; color: var(--green); font-size: 10px; font-weight: 700; text-transform: uppercase; }
     .dua-ar { margin: 0 0 12px; color: var(--verse-ink); font-family: "Amiri", serif; font-size: 27px; line-height: 1.9; text-align: right; }
-    .dua-translation { margin: 0; color: var(--verse-muted); font-size: 13px; line-height: 1.7; }
     .dua-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
     .dua-reference { color: var(--muted); font-size: 11px; }
     .dua-listen { min-height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--green); border-radius: 4px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -449,7 +458,7 @@
           <div><h2 id="surah-title">Al-Fatiha</h2><p id="surah-detail">La Mecque · 7 versets</p></div>
         </div>
         <div class="header-actions">
-          <button class="icon-button" id="play-surah-button" type="button" title="Écouter cette sourate" aria-label="Écouter cette sourate" hidden>
+          <button class="icon-button" id="play-surah-button" type="button" title="Écouter cette sourate" aria-label="Écouter cette sourate">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Lire</span>
           </button>
           <button class="icon-button" id="download-button" type="button" title="Télécharger pour écouter hors connexion" aria-label="Télécharger pour écouter hors connexion">
@@ -515,7 +524,8 @@
           <div class="suhoor-controls">
             <label for="suhoor-time">Heure</label>
             <input id="suhoor-time" type="time" value="04:30">
-            <button id="suhoor-alarm-toggle" type="button" aria-pressed="false">Activer le réveil</button>
+            <button id="suhoor-alarm-toggle" type="button" aria-pressed="false">Activer le 
+            réveil</button>
           </div>
           <p class="suhoor-status" id="suhoor-status" aria-live="polite"></p>
         </div>
@@ -590,45 +600,9 @@
       </section>
       <section class="dua-section" id="dua-section" aria-labelledby="dua-heading" hidden>
         <h1 id="dua-heading">Du’as du Coran</h1>
-        <p class="dua-intro">Lis les invocations et écoute leur récitation en arabe. Les audios sont lus par Mishary Alafasy.</p>
-        <div class="dua-list" id="dua-list">
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-            <p class="dua-translation" lang="fr">Seigneur, accorde-nous une belle part ici-bas, une belle part dans l’au-delà, et protège-nous du châtiment du Feu.</p>
-            <div class="dua-footer"><cite class="dua-reference">Al-Baqara, 2:201</cite><button class="dua-listen" type="button" data-dua-surah="2" data-dua-ayah="201"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ</p>
-            <p class="dua-translation" lang="fr">Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés et accorde-nous une miséricorde venant de Toi. Tu es le Grand Donateur.</p>
-            <div class="dua-footer"><cite class="dua-reference">Al-Imran, 3:8</cite><button class="dua-listen" type="button" data-dua-surah="3" data-dua-ayah="8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
-            <p class="dua-translation" lang="fr">Seigneur, augmente mon savoir.</p>
-            <div class="dua-footer"><cite class="dua-reference">Ta-Ha, 20:114</cite><button class="dua-listen" type="button" data-dua-surah="20" data-dua-ayah="114"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</p>
-            <p class="dua-translation" lang="fr">Seigneur, fais que j’accomplisse la prière, ainsi que ma descendance. Notre Seigneur, exauce mon invocation.</p>
-            <div class="dua-footer"><cite class="dua-reference">Ibrahim, 14:40</cite><button class="dua-listen" type="button" data-dua-surah="14" data-dua-ayah="40"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ</p>
-            <p class="dua-translation" lang="fr">Notre Seigneur, pardonne-moi, ainsi qu’à mes parents et aux croyants, le jour où les comptes seront établis.</p>
-            <div class="dua-footer"><cite class="dua-reference">Ibrahim, 14:41</cite><button class="dua-listen" type="button" data-dua-surah="14" data-dua-ayah="41"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-          <article class="dua-card">
-            <p class="dua-ar" lang="ar" dir="rtl">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</p>
-            <p class="dua-translation" lang="fr">Notre Seigneur, nous nous sommes fait du tort. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons parmi les perdants.</p>
-            <div class="dua-footer"><cite class="dua-reference">Al-A’raf, 7:23</cite><button class="dua-listen" type="button" data-dua-surah="7" data-dua-ayah="23"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
-            <p class="dua-status" aria-live="polite"></p>
-          </article>
-        </div>
+        <p class="dua-intro">Lis les invocations du matin, du soir et des moments du quotidien. Appuie sur Écouter pour utiliser la voix arabe disponible hors connexion sur ton appareil.</p>
+        <div class="dua-filter" id="dua-filter" aria-label="Filtrer les duas"></div>
+        <div class="dua-list" id="dua-list"></div>
       </section>
     </section>
   </main>
@@ -655,6 +629,8 @@
           <option value="green">Olivier</option><option value="night">Nuit</option><option value="ocean">Océan</option><option value="rose">Rose</option>
         </select>
       </label>
+      <button class="install-button" id="install-app-button" type="button" hidden>Installer l’application</button>
+      <p class="ios-install-note" id="ios-install-note" hidden>Sur iPhone ou iPad : ouvre le menu Partager Safari, puis « Sur l’écran d’accueil ».</p>
     </div>
     <div class="drawer-group">
       <p class="drawer-label">À propos</p>
@@ -742,8 +718,39 @@
     let fastingDays = new Set();
     let tajwidRepeatRemaining = 0;
     let activeArabicModule = "grammar";
-    const adhanAudio = new Audio("https://www.islamcan.com/audio/adhan/azan1.mp3");
+    let activeDuaFilter = "Toutes";
+    const ADHAN_URL = "https://www.islamcan.com/audio/adhan/azan1.mp3";
+    const adhanAudio = new Audio(ADHAN_URL);
     adhanAudio.preload = "none";
+    let adhanObjectUrl = "";
+    let installPrompt = null;
+
+    const duas = [
+      { category: "Matin", ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ", fr: "Nous voici au matin, et toute puissance appartient à Allah.", ref: "Muslim, 2723" },
+      { category: "Matin", ar: "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا", fr: "Ô Allah, par Toi nous atteignons le matin et par Toi nous atteignons le soir.", ref: "Abou Dawoud, 5065" },
+      { category: "Matin", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", fr: "Ô Allah, je Te demande une science utile, une subsistance pure et une œuvre acceptée.", ref: "Ibn Majah, 925" },
+      { category: "Matin", ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", fr: "Gloire à Allah et louange à Lui.", ref: "Muslim, 2692" },
+      { category: "Matin", ar: "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا", fr: "Je suis satisfait d’Allah comme Seigneur, de l’islam comme religion et de Muhammad comme prophète.", ref: "Abou Dawoud, 5072" },
+      { category: "Soir", ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ", fr: "Nous voici au soir, et toute puissance appartient à Allah.", ref: "Muslim, 2723" },
+      { category: "Soir", ar: "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا", fr: "Ô Allah, par Toi nous atteignons le soir et par Toi nous atteignons le matin.", ref: "Abou Dawoud, 5065" },
+      { category: "Soir", ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ", fr: "Ô Allah, je cherche auprès de Toi protection contre le souci et la tristesse.", ref: "Boukhari, 6369" },
+      { category: "Soir", ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", fr: "Je cherche protection auprès des paroles parfaites d’Allah contre le mal de ce qu’Il a créé.", ref: "Muslim, 2708" },
+      { category: "Soir", ar: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ", fr: "Allah me suffit ; il n’y a de divinité que Lui.", ref: "At-Tirmidhi, 3372" },
+      { category: "Salutations", ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ", fr: "Que la paix, la miséricorde et les bénédictions d’Allah soient sur vous.", ref: "Formule traditionnelle" },
+      { category: "Salutations", ar: "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ", fr: "Et sur vous la paix, la miséricorde et les bénédictions d’Allah.", ref: "Réponse traditionnelle" },
+      { category: "Repas", ar: "بِسْمِ اللَّهِ", fr: "Au nom d’Allah.", ref: "Abou Dawoud, 3767" },
+      { category: "Repas", ar: "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ", fr: "Ô Allah, bénis-nous dans ce que Tu nous as accordé et protège-nous du Feu.", ref: "Ibn As-Sunni, 76" },
+      { category: "Repas", ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", fr: "Louange à Allah qui nous a nourris, abreuvés et faits musulmans.", ref: "Abou Dawoud, 3850" },
+      { category: "Prière", ar: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي", fr: "Seigneur, fais de moi celui qui accomplit régulièrement la prière, ainsi que certains de ma descendance.", ref: "Ibrahim, 14:40" },
+      { category: "Prière", ar: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ", fr: "Notre Seigneur, accepte de nous : Tu es Celui qui entend et sait tout.", ref: "Al-Baqara, 2:127" },
+      { category: "Prière", ar: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ", fr: "Seigneur, pardonne-moi ainsi qu’à mes parents.", ref: "Ibrahim, 14:41" },
+      { category: "Prière", ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", fr: "Notre Seigneur, accorde-nous une belle part ici-bas et dans l’au-delà, et protège-nous du châtiment du Feu.", ref: "Al-Baqara, 2:201" },
+      { category: "Sommeil", ar: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ", fr: "Au nom de Toi, Seigneur, je pose mon côté et par Toi je me relève.", ref: "Boukhari, 6311" },
+      { category: "Sommeil", ar: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", fr: "Ô Allah, protège-moi de Ton châtiment le jour où Tu ressusciteras Tes serviteurs.", ref: "Boukhari, 6324" },
+      { category: "Sommeil", ar: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ", fr: "Ô Allah, je remets mon âme à Toi.", ref: "Boukhari, 6313" },
+      { category: "Maison", ar: "بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", fr: "Au nom d’Allah nous entrons, au nom d’Allah nous sortons, et en notre Seigneur nous plaçons notre confiance.", ref: "Abou Dawoud, 5096" },
+      { category: "Maison", ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ", fr: "Ô Allah, je Te demande la bénédiction en entrant et en sortant.", ref: "Abou Dawoud, 5095" }
+    ];
 
     function readTajwidProgress() {
       try {
@@ -985,6 +992,31 @@
       db.close();
     }
 
+    async function setAdhanSource() {
+      const cachedBlob = await audioFromCache("adhan");
+      if (adhanObjectUrl) URL.revokeObjectURL(adhanObjectUrl);
+      adhanObjectUrl = "";
+      if (cachedBlob) {
+        adhanObjectUrl = URL.createObjectURL(cachedBlob);
+        adhanAudio.src = adhanObjectUrl;
+      } else {
+        adhanAudio.src = ADHAN_URL;
+      }
+    }
+
+    async function cacheAdhanAudio() {
+      if (!navigator.onLine) return;
+      if (await audioFromCache("adhan")) return;
+      try {
+        const response = await fetch(ADHAN_URL);
+        if (!response.ok) return;
+        await saveAudio("adhan", await response.blob());
+        await setAdhanSource();
+      } catch {
+        // La lecture réseau reste disponible tant que l'hôte peut être joint.
+      }
+    }
+
     async function cacheSurahAudio(number) {
       if (!navigator.onLine || audioCaching.has(number)) return;
       audioCaching.add(number);
@@ -1106,9 +1138,19 @@
       const cachedBlob = await audioFromCache(number);
       if (selectedSurah !== number) return;
       tajwidRepeatRemaining = 0;
+      playSurahButton.hidden = false;
       if (currentAudioUrl.startsWith("blob:")) URL.revokeObjectURL(currentAudioUrl);
-      currentAudioUrl = cachedBlob ? URL.createObjectURL(cachedBlob) : `${AUDIO_BASE}/${number}.mp3`;
-      audio.src = currentAudioUrl;
+      if (cachedBlob) {
+        currentAudioUrl = URL.createObjectURL(cachedBlob);
+        audio.src = currentAudioUrl;
+      } else if (navigator.onLine) {
+        currentAudioUrl = `${AUDIO_BASE}/${number}.mp3`;
+        audio.src = currentAudioUrl;
+      } else {
+        currentAudioUrl = "";
+        audio.removeAttribute("src");
+        audio.load();
+      }
       updateDownloadState(Boolean(cachedBlob));
     }
 
@@ -1332,6 +1374,37 @@
       );
     }
 
+    function ringAlarm(title, message) {
+      adhanAudio.currentTime = 0;
+      adhanAudio.play().catch(() => playAlarmFallback());
+      showToast(message);
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body: message });
+      }
+    }
+
+    function playAlarmFallback() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      try {
+        const context = new AudioContextClass();
+        [0, 0.28, 0.56].forEach((offset) => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const start = context.currentTime + offset;
+          oscillator.type = "sine";
+          oscillator.frequency.value = 880;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.start(start);
+          oscillator.stop(start + 0.24);
+        });
+      } catch {}
+    }
+
     function checkPrayerAlarm() {
       if (!prayerActivated || !prayerTimes) return;
       const now = new Date();
@@ -1339,11 +1412,7 @@
       const prayerName = Object.keys(prayerTimes).find((name) => prayerTimes[name] === minute);
       if (!prayerName || lastPrayerChime === `${minute}-${now.toDateString()}`) return;
       lastPrayerChime = `${minute}-${now.toDateString()}`;
-      adhanAudio.play().catch(() => {});
-      showToast(`Heure de la prière : ${prayerName}`);
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification(`Islam Coranique — ${prayerName}`, { body: `Il est l’heure de la prière de ${prayerName}.` });
-      }
+      ringAlarm(`Islam Coranique — ${prayerName}`, `Il est l’heure de la prière de ${prayerName}.`);
     }
 
     async function togglePrayerAlarm() {
@@ -1359,6 +1428,8 @@
       if ("Notification" in window && Notification.permission === "default") {
         await Notification.requestPermission();
       }
+      await setAdhanSource();
+      await cacheAdhanAudio();
       try { await adhanAudio.play(); adhanAudio.pause(); adhanAudio.currentTime = 0; } catch {}
       prayerActivated = true;
       button.classList.add("active");
@@ -1444,12 +1515,7 @@
       if (minute !== suhoorAlarm.time || lastSuhoorAlarm === today) return;
       lastSuhoorAlarm = today;
       try { localStorage.setItem("quran-suhoor-last", today); } catch {}
-      adhanAudio.currentTime = 0;
-      adhanAudio.play().catch(() => {});
-      showToast("C’est l’heure de se réveiller pour le suhoor.");
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("Islam Coranique — Réveil du suhoor", { body: "C’est l’heure de se réveiller pour le suhoor." });
-      }
+      ringAlarm("Islam Coranique — Réveil du suhoor", "C’est l’heure de se réveiller pour le suhoor.");
     }
 
     function updateNetworkStatus() {
@@ -1459,7 +1525,10 @@
     }
     window.addEventListener("online", updateNetworkStatus);
     window.addEventListener("offline", updateNetworkStatus);
-    window.addEventListener("beforeunload", () => { if (currentAudioUrl.startsWith("blob:")) URL.revokeObjectURL(currentAudioUrl); });
+    window.addEventListener("beforeunload", () => {
+      if (currentAudioUrl.startsWith("blob:")) URL.revokeObjectURL(currentAudioUrl);
+      if (adhanObjectUrl) URL.revokeObjectURL(adhanObjectUrl);
+    });
 
     function applyTheme(theme) {
       const selectedTheme = ["green", "night", "ocean", "rose"].includes(theme) ? theme : "green";
@@ -1705,6 +1774,49 @@
     });
     setAppPage("reading");
 
+    function renderDuas() {
+      const categories = ["Toutes", ...new Set(duas.map((dua) => dua.category))];
+      document.getElementById("dua-filter").innerHTML = categories.map((category) =>
+        `<button class="dua-filter-button${category === activeDuaFilter ? " active" : ""}" type="button" data-dua-filter="${escapeHtml(category)}" aria-pressed="${category === activeDuaFilter}">${escapeHtml(category)}</button>`
+      ).join("");
+      const visibleDuas = activeDuaFilter === "Toutes" ? duas : duas.filter((dua) => dua.category === activeDuaFilter);
+      document.getElementById("dua-list").innerHTML = visibleDuas.map((dua) => `
+        <article class="dua-card">
+          <span class="dua-category">${escapeHtml(dua.category)}</span>
+          <p class="dua-ar" lang="ar" dir="rtl">${escapeHtml(dua.ar)}</p>
+          <p class="dua-translation" lang="fr">${escapeHtml(dua.fr)}</p>
+          <div class="dua-footer"><cite class="dua-reference">${escapeHtml(dua.ref)}</cite><button class="dua-listen" type="button" data-dua-text="${escapeHtml(dua.ar)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button></div>
+          <p class="dua-status" aria-live="polite"></p>
+        </article>`).join("");
+    }
+
+    document.getElementById("dua-filter").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-dua-filter]");
+      if (!button) return;
+      activeDuaFilter = button.dataset.duaFilter;
+      renderDuas();
+    });
+    document.getElementById("dua-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-dua-text]");
+      if (!button) return;
+      const status = button.closest(".dua-card").querySelector(".dua-status");
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        status.textContent = "La synthèse vocale n’est pas disponible.";
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(button.dataset.duaText);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.72;
+      const voice = speechSynthesis.getVoices().find((item) => /^ar[-_]/i.test(item.lang));
+      if (voice) utterance.voice = voice;
+      utterance.onstart = () => { status.textContent = "Récitation en cours…"; };
+      utterance.onend = () => { status.textContent = "Récitation terminée."; };
+      utterance.onerror = () => { status.textContent = "Voix arabe indisponible sur cet appareil."; };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    });
+    renderDuas();
+
     async function init() {
       updateNetworkStatus();
       document.getElementById("prayer-toggle").addEventListener("click", togglePrayerAlarm);
@@ -1731,7 +1843,7 @@
         checkPrayerAlarm();
         checkSuhoorAlarm();
         refreshPrayerChecklist();
-      }, 30000);
+      }, 1000);
       surahs = readSurahListCache();
       if (surahs.length) {
         document.getElementById("surah-count").textContent = `${surahs.length} sourates`;
@@ -1768,6 +1880,30 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      document.getElementById("install-app-button").hidden = false;
+    });
+    document.getElementById("install-app-button").addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById("install-app-button").hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      document.getElementById("install-app-button").hidden = true;
+      showToast("Application installée.");
+    });
+    const isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isiOS && !isStandalone) document.getElementById("ios-install-note").hidden = false;
+
+    setAdhanSource();
+    cacheAdhanAudio();
 
     renderTajwid();
     renderArabicLesson();
