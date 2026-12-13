@@ -1,10 +1,12 @@
 const CACHE_PREFIX = "islam-coranique-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v9`;
+const CACHE_NAME = `${CACHE_PREFIX}v10`;
 const APP_SHELL = new URL("index.html", self.registration.scope).href;
 const SHELL_ASSETS = [
   APP_SHELL,
   new URL("manifest.json", self.registration.scope).href,
-  new URL("img/icon.png", self.registration.scope).href
+  new URL("img/icon.png", self.registration.scope).href,
+  new URL("adhan.mp3", self.registration.scope).href,
+  new URL("iqama.mp3", self.registration.scope).href
 ];
 const ADHAN_URLS = [
   "https://www.islamcan.com/audio/adhan/azan1.mp3",

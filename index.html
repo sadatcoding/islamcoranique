@@ -732,6 +732,7 @@
       }
     };
     const TAJWID_PROGRESS_KEY = "quran-tajwid-progress";
+    const ADHAN_CACHE_KEY = "adhan-local-v1";
     let surahs = [];
     let selectedSurah = 1;
     let activeTajwidStep = 0;
@@ -741,7 +742,7 @@
     let prayerTimes = null;
     let prayerTimer = null;
     let prayerActivated = false;
-    let lastPrayerChime = "";
+    const playedPrayerAlarms = new Set();
     let suhoorAlarm = { enabled: false, time: "04:30" };
     let lastSuhoorAlarm = "";
     let prayerChecklistDate = "";
@@ -754,13 +755,13 @@
     let tajwidRepeatRemaining = 0;
     let activeArabicModule = "grammar";
     let activeDuaFilter = "Toutes";
-    const ADHAN_URLS = [
-      "https://www.islamcan.com/audio/adhan/azan1.mp3",
-      "https://www.islamcan.com/audio/adhan/azan2.mp3"
-    ];
-    const ADHAN_URL = ADHAN_URLS[0];
+    const ADHAN_URL = "./adhan.mp3";
+    const ADHAN_CACHE_KEY = "adhan-local-v1";
+    const IQAMA_URL = "./iqama.mp3";
     const adhanAudio = new Audio(ADHAN_URL);
-    adhanAudio.preload = "none";
+    const iqamaAudio = new Audio(IQAMA_URL);
+    adhanAudio.preload = "auto";
+    iqamaAudio.preload = "auto";
     let adhanObjectUrl = "";
     let installPrompt = null;
 
@@ -1058,15 +1059,27 @@
     }
 
     async function setAdhanSource() {
-      const cachedBlob = await audioFromCache("adhan");
+      const cachedBlob = await audioFromCache(ADHAN_CACHE_KEY);
       if (adhanObjectUrl) URL.revokeObjectURL(adhanObjectUrl);
       adhanObjectUrl = "";
       if (cachedBlob) {
         adhanObjectUrl = URL.createObjectURL(cachedBlob);
         adhanAudio.src = adhanObjectUrl;
       } else {
-        adhanAudio.src = ADHAN_URL;
+        try {
+          const blob = await fetchAdhanAudio();
+          adhanObjectUrl = URL.createObjectURL(blob);
+          adhanAudio.src = adhanObjectUrl;
+        } catch { adhanAudio.src = ADHAN_URL; }
       }
+    }
+
+    async function setIqamaSource() {
+      try {
+        const response = await fetch(IQAMA_URL);
+        if (!response.ok) return;
+        iqamaAudio.src = URL.createObjectURL(await response.blob());
+      } catch {}
     }
 
     function createOfflineAdhan() {
@@ -1105,38 +1118,24 @@
     }
 
     async function fetchAdhanAudio() {
-      let lastError = null;
-      for (const url of ADHAN_URLS) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) {
-            lastError = new Error(`Adhan indisponible (${response.status}).`);
-            continue;
-          }
-          const blob = await response.blob();
-          if (blob.size < 1000) {
-            lastError = new Error("La source Adhan a retourné un fichier vide.");
-            continue;
-          }
-          return blob;
-        } catch (error) { lastError = error; }
-      }
-      return createOfflineAdhan();
+      const response = await fetch(ADHAN_URL);
+      if (!response.ok) throw new Error("Adhan indisponible.");
+      return response.blob();
     }
 
     async function cacheAdhanAudio() {
       if (!navigator.onLine) return false;
-      if (await audioFromCache("adhan")) {
+      if (await audioFromCache(ADHAN_CACHE_KEY)) {
         await setAdhanSource();
         return true;
       }
       try {
-        await saveAudio("adhan", await fetchAdhanAudio());
+        await saveAudio(ADHAN_CACHE_KEY, await fetchAdhanAudio());
         await setAdhanSource();
         return true;
       } catch {
         try {
-          await saveAudio("adhan", createOfflineAdhan());
+          await saveAudio(ADHAN_CACHE_KEY, createOfflineAdhan());
           await setAdhanSource();
           return true;
         } catch { return false; }
@@ -1145,7 +1144,7 @@
 
     async function updateAdhanDownloadState() {
       const button = document.getElementById("adhan-download-button");
-      const downloaded = Boolean(await audioFromCache("adhan"));
+      const downloaded = Boolean(await audioFromCache(ADHAN_CACHE_KEY));
       button.classList.toggle("downloaded", downloaded);
       button.textContent = downloaded ? "Adhan hors ligne" : "Télécharger l’Adhan";
     }
@@ -1153,7 +1152,7 @@
     async function downloadAdhan() {
       const button = document.getElementById("adhan-download-button");
       if (!navigator.onLine) {
-        if (await audioFromCache("adhan")) {
+        if (await audioFromCache(ADHAN_CACHE_KEY)) {
           await setAdhanSource();
           showToast("Adhan déjà disponible hors connexion.");
         } else {
@@ -1165,9 +1164,9 @@
       button.disabled = true;
       button.textContent = "Téléchargement…";
       try {
-        let adhanBlob = await audioFromCache("adhan");
+        let adhanBlob = await audioFromCache(ADHAN_CACHE_KEY);
         if (!adhanBlob) adhanBlob = await fetchAdhanAudio();
-        await saveAudio("adhan", adhanBlob);
+        await saveAudio(ADHAN_CACHE_KEY, adhanBlob);
         await setAdhanSource();
         const downloadUrl = URL.createObjectURL(adhanBlob);
         const link = document.createElement("a");
@@ -1515,17 +1514,54 @@
       return [String(now.getDate()).padStart(2, "0"), String(now.getMonth() + 1).padStart(2, "0"), now.getFullYear()].join("-");
     }
 
+    function localApiMonth() {
+      const now = new Date();
+      return { year: now.getFullYear(), month: now.getMonth() + 1, key: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}` };
+    }
+
+    function savePrayerMonth(days, location) {
+      const month = localApiMonth();
+      const timingsByDate = Object.fromEntries(days
+        .filter((day) => day.date?.gregorian?.date && day.timings)
+        .map((day) => [day.date.gregorian.date, day.timings]));
+      try { localStorage.setItem("quran-prayer-month", JSON.stringify({ month: month.key, timings: timingsByDate, location })); } catch {}
+    }
+
+    function renderCachedPrayerTimes() {
+      const today = localApiDate();
+      const month = localApiMonth();
+      try {
+        const monthly = JSON.parse(localStorage.getItem("quran-prayer-month") || "null");
+        if (monthly?.month === month.key && monthly.timings?.[today]) {
+          renderPrayerTimes({ timings: monthly.timings[today] });
+          document.getElementById("prayer-location").textContent = monthly.location || "Horaires enregistrés sur cet appareil";
+          return true;
+        }
+        const cached = JSON.parse(localStorage.getItem("quran-prayer-times") || "null");
+        if (cached?.date === today && cached.timings) {
+          renderPrayerTimes({ timings: cached.timings });
+          document.getElementById("prayer-location").textContent = cached.location || "Horaires enregistrés sur cet appareil";
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
     async function fetchPrayerTimes(latitude, longitude, locationLabel = "") {
       try {
-        const date = localApiDate();
-        const response = await fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${latitude}&longitude=${longitude}&method=2`);
+        const { year, month } = localApiMonth();
+        const response = await fetch(`https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=${latitude}&longitude=${longitude}&method=2`);
         if (!response.ok) throw new Error("Horaires indisponibles");
         const payload = await response.json();
-        renderPrayerTimes(payload.data);
-        const city = locationLabel || payload.data.meta?.timezone || `${Number(latitude).toFixed(2)}, ${Number(longitude).toFixed(2)}`;
+        if (payload.code !== 200 || !Array.isArray(payload.data)) throw new Error("Horaires indisponibles");
+        const city = locationLabel || payload.data[0]?.meta?.timezone || `${Number(latitude).toFixed(2)}, ${Number(longitude).toFixed(2)}`;
+        savePrayerMonth(payload.data, city);
+        const today = payload.data.find((day) => day.date?.gregorian?.date === localApiDate());
+        if (!today) throw new Error("Horaires du jour indisponibles");
+        renderPrayerTimes(today);
         document.getElementById("prayer-location").textContent = city;
         updateNextPrayer();
-        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date, timings: payload.data.timings, location: city })); } catch {}
+        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date: localApiDate(), timings: today.timings, location: city })); } catch {}
       } catch {
         if (!prayerTimes) document.getElementById("prayer-location").textContent = "Horaires indisponibles. Recherchez une ville.";
       }
@@ -1535,28 +1571,24 @@
       const locationElement = document.getElementById("prayer-location");
       locationElement.textContent = "Recherche des horaires…";
       try {
-        const date = localApiDate();
-        const response = await fetch(`https://api.aladhan.com/v1/timingsByAddress/${date}?address=${encodeURIComponent(address)}&method=2`);
+        const { year, month } = localApiMonth();
+        const response = await fetch(`https://api.aladhan.com/v1/calendarByAddress/${year}/${month}?address=${encodeURIComponent(address)}&method=2`);
         if (!response.ok) throw new Error("Horaires indisponibles");
         const payload = await response.json();
-        if (payload.code !== 200 || !payload.data?.timings) throw new Error("Ville introuvable");
-        renderPrayerTimes(payload.data);
+        if (payload.code !== 200 || !Array.isArray(payload.data)) throw new Error("Ville introuvable");
+        const today = payload.data.find((day) => day.date?.gregorian?.date === localApiDate());
+        if (!today?.timings) throw new Error("Horaires du jour indisponibles");
+        savePrayerMonth(payload.data, address);
+        renderPrayerTimes(today);
         locationElement.textContent = address;
-        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date, timings: payload.data.timings, location: address })); } catch {}
+        try { localStorage.setItem("quran-prayer-times", JSON.stringify({ date: localApiDate(), timings: today.timings, location: address })); } catch {}
       } catch {
         locationElement.textContent = "Ville introuvable ou connexion indisponible. Réessayez.";
       }
     }
 
     function loadCachedPrayerTimes() {
-      try {
-        const cached = JSON.parse(localStorage.getItem("quran-prayer-times") || "null");
-        if (!cached) return;
-        const today = localApiDate();
-        if (cached.date !== today) return;
-        renderPrayerTimes({ timings: cached.timings });
-        document.getElementById("prayer-location").textContent = cached.location || "Horaires enregistrés sur cet appareil";
-      } catch {}
+      renderCachedPrayerTimes();
     }
 
     function requestPrayerLocation() {
@@ -1609,10 +1641,23 @@
       if (!prayerActivated || !prayerTimes) return;
       const now = new Date();
       const minute = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+      const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
       const prayerName = Object.keys(prayerTimes).find((name) => prayerTimes[name] === minute);
-      if (!prayerName || lastPrayerChime === `${minute}-${now.toDateString()}`) return;
-      lastPrayerChime = `${minute}-${now.toDateString()}`;
-      ringAlarm(`Islam Coranique — ${prayerName}`, `Il est l’heure de la prière de ${prayerName}.`);
+      if (prayerName && !playedPrayerAlarms.has(`${dayKey}-${prayerName}-adhan`)) {
+        playedPrayerAlarms.add(`${dayKey}-${prayerName}-adhan`);
+        ringAlarm(`Islam Coranique — ${prayerName}`, `Il est l’heure de la prière de ${prayerName}.`);
+      }
+      const iqamaName = Object.keys(prayerTimes).find((name) => {
+        const [hours, minutes] = prayerTimes[name].split(":").map(Number);
+        const iqamaMinutes = (hours * 60 + minutes + 10) % (24 * 60);
+        return `${String(Math.floor(iqamaMinutes / 60)).padStart(2, "0")}:${String(iqamaMinutes % 60).padStart(2, "0")}` === minute;
+      });
+      if (iqamaName && !playedPrayerAlarms.has(`${dayKey}-${iqamaName}-iqama`)) {
+        playedPrayerAlarms.add(`${dayKey}-${iqamaName}-iqama`);
+        iqamaAudio.currentTime = 0;
+        iqamaAudio.play().catch(() => playAlarmFallback());
+        showToast(`Il est temps pour l’iqama de ${iqamaName}.`);
+      }
     }
 
     async function togglePrayerAlarm() {
@@ -2168,6 +2213,7 @@
     if (!isMobile && !isStandalone) document.getElementById("desktop-install-note").hidden = false;
 
     setAdhanSource();
+    setIqamaSource();
     cacheAdhanAudio();
     updateAdhanDownloadState();
 
