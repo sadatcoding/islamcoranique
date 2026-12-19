@@ -10,8 +10,8 @@
   <meta name="description" content="Lisez et écoutez le Coran en arabe avec sa traduction française. Téléchargez les sourates pour les écouter hors connexion.">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" href="./img/icon.png">
-  <link rel="apple-touch-icon" href="./img/icon.png">
+  <link rel="icon" type="image/png" href="./img/logo.png">
+  <link rel="apple-touch-icon" href="./img/logo.png">
   <title>Islam Coranique — Lire & écouter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -434,7 +434,7 @@
 <body data-page="reading">
   <header class="topbar">
     <a class="brand" href="#" aria-label="Islam Coranique, accueil">
-      <span class="brand-mark" aria-hidden="true"><img src="./img/icon.png" alt=""></span>
+      <span class="brand-mark" aria-hidden="true"><img src="./img/logo.png" alt=""></span>
       <span class="brand-name">Islam Coranique</span>
     </a>
     <div class="topbar-right">
@@ -834,7 +834,7 @@
         <p class="tajwid-practice">${lesson.practice}</p>
         <div class="tajwid-listen">
           <h4>Écouter un verset trois fois</h4>
-          <div class="tajwid-listen-controls">
+          <div class="tajwid-listen-controls">adhan et iqama ne fonctionne pas lorsque la page est fermer je veux que fonctionne meme application est fermer et aussi ajoute lecture seul si la personne veux lecture il y a une partie les pages ouvres comme dans coran
             <label for="tajwid-audio-surah">Sourate<select id="tajwid-audio-surah">${surahs.map((surah) => `<option value="${surah.number}" ${surah.number === practiceSurahNumber ? "selected" : ""}>${surah.number}. ${escapeHtml(surah.englishName)}</option>`).join("")}</select></label>
             <label for="tajwid-audio-ayah">Verset<select id="tajwid-audio-ayah">${Array.from({ length: practiceSurah?.numberOfAyahs || 0 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join("")}</select></label>
             <button type="button" data-tajwid-listen ${surahs.length ? "" : "disabled"}>Écouter ×3</button>
