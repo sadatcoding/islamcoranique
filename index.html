@@ -10,8 +10,8 @@
   <meta name="description" content="Lisez et écoutez le Coran en arabe avec sa traduction française. Téléchargez les sourates pour les écouter hors connexion.">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" href="./img/logo.png">
-  <link rel="apple-touch-icon" href="./img/logo.png">
+  <link rel="icon" type="image/png" href="./img/icon.png">
+  <link rel="apple-touch-icon" href="./img/icon.png">
   <title>Islam Coranique — Lire & écouter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +80,7 @@
     .brand-mark::after { content: ""; position: absolute; inset: -5px; border: 2px solid transparent; border-top-color: var(--gold); border-right-color: var(--green); border-radius: 50%; animation: spin 1.5s linear infinite; pointer-events: none; }
     .brand-mark img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
     .brand-name { font-family: Georgia, serif; font-size: 19px; letter-spacing: 0; }
+    .brand-ramadan { padding: 4px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--green-dark); font-size: 10px; font-weight: 700; white-space: nowrap; }
     .topbar-right { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 13px; }
     .theme-control { display: flex; align-items: center; gap: 8px; }
     .theme-control span { color: var(--muted); font-size: 12px; }
@@ -401,6 +402,7 @@
     @media (max-width: 560px) {
       .topbar { height: auto; min-height: 62px; padding: 9px 16px; flex-wrap: wrap; gap: 8px; }
       .brand-name { font-size: 17px; }
+      .brand-ramadan { padding: 3px 6px; font-size: 9px; }
       .topbar-right { justify-content: flex-end; gap: 9px; font-size: 11px; }
       .offline-indicator { gap: 6px; }
       .layout { padding: 19px 16px 220px; gap: 19px; }
@@ -448,6 +450,7 @@
     <a class="brand" href="#" aria-label="Islam Coranique, accueil">
       <span class="brand-mark" aria-hidden="true"><img src="./img/logo.png" alt=""></span>
       <span class="brand-name">Islam Coranique</span>
+      <span class="brand-ramadan" id="ramadan-countdown" aria-live="polite"></span>
     </a>
     <div class="topbar-right">
       <span class="offline-indicator"><span class="status-dot" id="network-dot"></span><span id="network-label">En ligne</span></span>
@@ -762,6 +765,7 @@
     let toastTimer;
     let prayerTimes = null;
     let prayerTimer = null;
+    let ramadanCountdownTimer = null;
     let prayerActivated = false;
     let pageReadingEnabled = false;
     let readingPageGroups = [];
@@ -1589,6 +1593,27 @@
       return [String(now.getDate()).padStart(2, "0"), String(now.getMonth() + 1).padStart(2, "0"), now.getFullYear()].join("-");
     }
 
+    function updateRamadanCountdown() {
+      const target = Date.UTC(2027, 1, 8);
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const daysRemaining = Math.ceil((target - today) / 86400000);
+      const countdown = document.getElementById("ramadan-countdown");
+      const label = daysRemaining > 1
+        ? `Ramadan dans ${daysRemaining} jours`
+        : daysRemaining === 1
+          ? "Ramadan demain"
+          : daysRemaining === 0
+            ? "Ramadan aujourd’hui"
+            : "Ramadan a commencé";
+      countdown.textContent = daysRemaining > 1 ? `J-${daysRemaining} Ramadan` : label;
+      countdown.setAttribute("aria-label", label);
+      countdown.title = label;
+      clearTimeout(ramadanCountdownTimer);
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      ramadanCountdownTimer = setTimeout(updateRamadanCountdown, nextMidnight.getTime() - now.getTime() + 1000);
+    }
+
     function localApiMonth() {
       const now = new Date();
       return { year: now.getFullYear(), month: now.getMonth() + 1, key: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}` };
@@ -2165,6 +2190,10 @@
       });
     });
     setAppPage("reading");
+    updateRamadanCountdown();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateRamadanCountdown();
+    });
 
     function renderDuas() {
       const categories = ["Toutes", ...new Set(duas.map((dua) => dua.category))];
