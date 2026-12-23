@@ -1,11 +1,11 @@
 const CACHE_PREFIX = "islam-coranique-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v12`;
+const CACHE_NAME = `${CACHE_PREFIX}v13`;
 const APP_SHELL = new URL("index.html", self.registration.scope).href;
 const SHELL_ASSETS = [
   APP_SHELL,
   new URL("manifest.json", self.registration.scope).href,
   new URL("img/logo.png", self.registration.scope).href,
-  new URL("img/icon.png", self.registration.scope).href,
+  new URL("logo.png", self.registration.scope).href,
   new URL("adhan.mp3", self.registration.scope).href,
   new URL("iqama.mp3", self.registration.scope).href
 ];

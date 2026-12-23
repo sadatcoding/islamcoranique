@@ -14,7 +14,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./img/icon.png",
+      "src": "./logo.png",
       "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any maskable"
