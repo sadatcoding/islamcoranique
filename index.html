@@ -496,10 +496,8 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px">
             <button class="adhan-download" id="adhan-download-button" type="button">Télécharger l’Adhan</button>
             <button class="prayer-toggle" id="prayer-toggle" type="button">Activer l’Adhan</button>
-            <button class="prayer-toggle" id="enable-push-button" type="button">Activer les notifications à distance</button>
           </div>
-        <p class="prayer-location">Une page complètement fermée ne peut pas déclencher une alarme locale. Les notifications à distance nécessitent une connexion Internet et un serveur d’envoi.</p>
-        <p class="prayer-location" id="push-status" role="status" aria-live="polite">Notifications à distance non activées.</p>
+        <p class="prayer-location">Une page complètement fermée ne peut pas déclencher une alarme locale dans un navigateur. Cela demande un service Push ou une application native.</p>
         </div>
         <div class="prayer-grid" id="prayer-grid">
           <div class="prayer-time"><span>Fajr</span><strong>--:--</strong></div>
@@ -703,8 +701,6 @@
     </div>
   </footer>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
   <script>
     const API = "https://api.alquran.cloud/v1";
     const AUDIO_BASE = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy";
@@ -1730,7 +1726,6 @@
     }
 
     function checkPrayerAlarm() {
-      if (window.Capacitor?.isNativePlatform()) return;
       if (!prayerActivated || !prayerTimes) return;
       const now = new Date();
       const minute = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
@@ -2276,59 +2271,6 @@
       }
     }
 
-    // Firebase Cloud Messaging : abonnement Push de cet appareil.
-    const firebaseConfig = {
-      apiKey: "AIzaSyB-a6Oz8FdEwxGEcGnh0X3fShw2VOhr_bU",
-      authDomain: "islam-coranique.firebaseapp.com",
-      projectId: "islam-coranique",
-      storageBucket: "islam-coranique.firebasestorage.app",
-      messagingSenderId: "283255728410",
-      appId: "1:283255728410:web:dd739fc56bbb61542f64a3"
-    };
-    const ISLAM_VAPID_KEY = "BNgGQLZzvqHebOjhayWLNqqhVOdFTMIRLUQMJs0-djZQkx-fJGedftS1ZTrYIZRAKlQLapaJ1K8AY4tG04njZlk";
-    if (!window.Capacitor?.isNativePlatform()) try {
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const islamMessaging = firebase.messaging();
-    const pushStatus = document.getElementById("push-status");
-    document.getElementById("enable-push-button").addEventListener("click", async () => {
-      const button = document.getElementById("enable-push-button");
-      button.disabled = true;
-      try {
-        if (!("serviceWorker" in navigator) || !("Notification" in window)) {
-          throw new Error("Ce navigateur ne prend pas en charge les notifications Push.");
-        }
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") throw new Error("Autorisation des notifications refusée.");
-        const registration = await navigator.serviceWorker.register("./sw.js");
-        await navigator.serviceWorker.ready;
-        const token = await islamMessaging.getToken({ vapidKey: ISLAM_VAPID_KEY, serviceWorkerRegistration: registration });
-        if (!token) throw new Error("Firebase n’a pas fourni de jeton. Vérifiez la configuration Web Push.");
-        pushStatus.textContent = "Notifications autorisées sur cet appareil. Jeton FCM obtenu : " + token;
-        try {
-          await navigator.clipboard.writeText(token);
-          showToast("Jeton FCM copié. Il faut l'enregistrer sur le serveur pour envoyer les Adhan.");
-        } catch {
-          showToast("Jeton FCM obtenu. Copiez-le depuis le message affiché.");
-        }
-        console.log("Jeton FCM Islam Coranique :", token);
-      } catch (error) {
-        console.error("Erreur FCM :", error);
-        pushStatus.textContent = error.message || "Impossible d’activer les notifications.";
-      } finally {
-        button.disabled = false;
-      }
-    });
-    islamMessaging.onMessage((payload) => {
-      const title = payload.notification?.title || "Islam Coranique";
-      const body = payload.notification?.body || "Nouvelle notification";
-      showToast(title + " — " + body);
-    });
-    } catch (error) { console.warn("Firebase indisponible :", error); }
-    else {
-      document.getElementById("enable-push-button").hidden = true;
-      document.getElementById("push-status").hidden = true;
-    }
-
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
@@ -2365,6 +2307,5 @@
     renderArabicLesson();
     init();
   </script>
-  <script src="./native-adhan.js"></script>
 </body>
 </html>
