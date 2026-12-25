@@ -1730,6 +1730,7 @@
     }
 
     function checkPrayerAlarm() {
+      if (window.Capacitor?.isNativePlatform()) return;
       if (!prayerActivated || !prayerTimes) return;
       const now = new Date();
       const minute = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
@@ -2285,6 +2286,7 @@
       appId: "1:283255728410:web:dd739fc56bbb61542f64a3"
     };
     const ISLAM_VAPID_KEY = "BNgGQLZzvqHebOjhayWLNqqhVOdFTMIRLUQMJs0-djZQkx-fJGedftS1ZTrYIZRAKlQLapaJ1K8AY4tG04njZlk";
+    if (!window.Capacitor?.isNativePlatform()) try {
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const islamMessaging = firebase.messaging();
     const pushStatus = document.getElementById("push-status");
@@ -2321,6 +2323,11 @@
       const body = payload.notification?.body || "Nouvelle notification";
       showToast(title + " — " + body);
     });
+    } catch (error) { console.warn("Firebase indisponible :", error); }
+    else {
+      document.getElementById("enable-push-button").hidden = true;
+      document.getElementById("push-status").hidden = true;
+    }
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -2358,5 +2365,6 @@
     renderArabicLesson();
     init();
   </script>
+  <script src="./native-adhan.js"></script>
 </body>
 </html>
