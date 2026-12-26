@@ -2014,7 +2014,7 @@
       document.getElementById("tasbih-status").textContent = "";
       renderTasbih();
     });
-    document.getElementById("tasbih-reset").addEventListener("click", () => {
+    document.getElementById("tasbih-reset").addEventListener("click", () => { 
       tasbihCount = 0;
       try { localStorage.setItem("quran-tasbih-count", "0"); } catch {}
       document.getElementById("tasbih-status").textContent = "Compteur remis à zéro.";
@@ -2034,7 +2034,7 @@
       const removeButton = event.target.closest("[data-fast-remove]");
       if (removeButton) toggleFastingDate(removeButton.dataset.fastRemove);
     });
-    document.querySelectorAll("[data-calendar-shift]").forEach((button) => {
+    document.querySelectorAll("[data-calendar-shift]").forEach((button) => { 
       button.addEventListener("click", () => {
         calendarMonth.setMonth(calendarMonth.getMonth() + Number(button.dataset.calendarShift));
         renderCalendar();
